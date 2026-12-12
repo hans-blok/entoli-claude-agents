@@ -1,0 +1,415 @@
+/*
+ * Entoli Claude Agents — sitestijl
+ * Een compacte technische catalogus bovenop mkdocs-material.
+ * Warm, bijna wit papier, inktzwarte tekst en één donker petrolaccent.
+ * Systeemletters: er worden geen webfonts geladen (theme.font: false).
+ */
+
+/* ---------- Ontwerpwaarden ---------- */
+:root,
+[data-md-color-scheme="default"] {
+  --ea-paper: #fbf8f2;      /* achtergrond */
+  --ea-paper-deep: #f3eee4; /* code en invoervelden */
+  --ea-ink: #1b1c1e;        /* tekst, contrast op papier ca. 16:1 */
+  --ea-ink-muted: #4c4f55;  /* bijzaken, contrast ca. 7.8:1 */
+  --ea-line: #ddd6c9;       /* dunne scheidingslijnen */
+  --ea-petrol: #0e4a55;     /* accent en links, contrast ca. 9.6:1 */
+  --ea-petrol-deep: #08323a;
+
+  --ea-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ea-mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", Menlo, monospace;
+
+  /* Koppeling met de variabelen van mkdocs-material */
+  --md-primary-fg-color: var(--ea-petrol);
+  --md-primary-fg-color--light: var(--ea-petrol);
+  --md-primary-fg-color--dark: var(--ea-petrol-deep);
+  --md-primary-bg-color: var(--ea-ink);
+  --md-primary-bg-color--light: var(--ea-ink-muted);
+  --md-accent-fg-color: var(--ea-petrol-deep);
+  --md-accent-fg-color--transparent: rgba(14, 74, 85, 0.08);
+  --md-default-bg-color: var(--ea-paper);
+  --md-default-fg-color: var(--ea-ink);
+  --md-default-fg-color--light: var(--ea-ink-muted);
+  --md-default-fg-color--lighter: #8a8378;
+  --md-default-fg-color--lightest: var(--ea-line);
+  --md-typeset-color: var(--ea-ink);
+  --md-typeset-a-color: var(--ea-petrol);
+  --md-code-bg-color: var(--ea-paper-deep);
+  --md-code-fg-color: var(--ea-ink);
+  --md-footer-bg-color: var(--ea-paper);
+  --md-footer-bg-color--dark: var(--ea-paper);
+  --md-footer-fg-color: var(--ea-ink-muted);
+  --md-footer-fg-color--light: var(--ea-ink-muted);
+  --md-footer-fg-color--lighter: var(--ea-ink-muted);
+  --md-text-font-family: var(--ea-sans);
+  --md-code-font-family: var(--ea-mono);
+}
+
+/* ---------- Basis ---------- */
+body {
+  background: var(--ea-paper);
+  color: var(--ea-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Eén smalle kolom voor kop, inhoud en voet: prettige leesbreedte. */
+.md-grid {
+  max-width: 38rem;
+}
+
+.md-main__inner {
+  margin-top: 1.2rem;
+}
+
+.md-content__inner {
+  margin: 0 0.8rem 2.4rem;
+  padding-top: 0.4rem;
+}
+
+/* Geen zijbalken: de catalogus heeft één kolom. */
+.md-sidebar--primary,
+.md-sidebar--secondary,
+.md-header__button[for="__drawer"] {
+  display: none !important;
+}
+
+/* Logo ook op kleine schermen tonen (Material verbergt het daar). */
+.md-header__button.md-logo {
+  display: inline-block;
+  margin: 0.2rem 0.2rem 0.2rem 0.4rem;
+  padding: 0.4rem;
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  image-rendering: pixelated;
+}
+
+/* ---------- Kop ---------- */
+.md-header,
+.md-header--shadow {
+  background-color: var(--ea-paper);
+  color: var(--ea-ink);
+  border-bottom: 1px solid var(--ea-line);
+  box-shadow: none;
+}
+
+.md-header__title {
+  font-weight: 600;
+  margin-left: 0.2rem;
+}
+
+.md-header__topic:first-child {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Zoekveld in de lichte kop */
+@media screen and (min-width: 60em) {
+  .md-search__form {
+    background-color: #fff;
+    border: 1px solid var(--ea-line);
+    border-radius: 3px;
+  }
+  .md-search__form:hover {
+    background-color: #fff;
+    border-color: var(--ea-ink-muted);
+  }
+  .md-search__input {
+    color: var(--ea-ink);
+  }
+  .md-search__input::placeholder,
+  .md-search__input + .md-search__icon {
+    color: var(--ea-ink-muted);
+  }
+}
+
+/* ---------- Tekst ---------- */
+.md-typeset {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--ea-ink);
+}
+
+.md-typeset h1 {
+  color: var(--ea-ink);
+  font-weight: 650;
+  font-size: 1.75em;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.6em;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset h1 code {
+  font-size: 0.9em;
+  font-weight: 600;
+  background: none;
+  padding: 0;
+  color: var(--ea-ink);
+}
+
+/* Sectiekoppen als rustige labels boven een dunne lijn */
+.md-typeset h2 {
+  color: var(--ea-ink-muted);
+  font-size: 0.78em;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 2.4em 0 0;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--ea-line);
+}
+
+.md-typeset h2 + * {
+  margin-top: 0.9em;
+}
+
+.md-typeset h3 {
+  font-size: 1.1em;
+  font-weight: 650;
+  margin: 1.8em 0 0.5em;
+}
+
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-size: 1em;
+  font-weight: 650;
+  color: var(--ea-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 1.4em 0 0.4em;
+}
+
+.md-typeset .headerlink {
+  color: var(--ea-ink-muted);
+}
+
+/* ---------- Links en focus ---------- */
+.md-typeset a {
+  color: var(--ea-petrol);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--ea-petrol-deep);
+  text-decoration-thickness: 2px;
+}
+
+.md-typeset a code {
+  color: inherit;
+}
+
+/* Zichtbare toetsenbordfocus op alles wat bedienbaar is */
+a:focus-visible,
+button:focus-visible,
+label:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+.md-typeset a:focus-visible {
+  outline: 3px solid var(--ea-petrol) !important;
+  outline-offset: 2px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 5px var(--ea-paper);
+}
+
+.md-skip {
+  background-color: var(--ea-petrol);
+  color: var(--ea-paper);
+  outline-color: var(--ea-ink);
+}
+
+/* ---------- Code ---------- */
+.md-typeset code,
+.md-typeset kbd,
+.md-typeset pre {
+  font-family: var(--ea-mono);
+}
+
+.md-typeset code {
+  font-size: 0.88em;
+  border-radius: 2px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.md-typeset pre > code {
+  font-size: 0.82em;
+  overflow-wrap: normal;
+  border: 1px solid var(--ea-line);
+}
+
+/* ---------- Startpagina ---------- */
+.md-typeset .lead {
+  font-size: 1.08em;
+  max-width: 36em;
+}
+
+.md-typeset .usage {
+  color: var(--ea-ink-muted);
+  font-size: 0.94em;
+}
+
+/* Agentlijst: eenvoudige rijen met dunne lijnen */
+.md-typeset .agent-list dl {
+  margin: 0;
+}
+
+.md-typeset .agent-list dt,
+.md-typeset .agent-list dd {
+  margin: 0;
+  padding: 0.75em 0;
+  border-bottom: 1px solid var(--ea-line);
+}
+
+.md-typeset .agent-list dt {
+  font-weight: 400;
+  padding-bottom: 0.1em;
+  border-bottom: 0;
+}
+
+.md-typeset .agent-list dt a {
+  font-family: var(--ea-mono);
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .agent-list dt code {
+  background: none;
+  padding: 0;
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.md-typeset .agent-list dd {
+  padding-top: 0;
+  color: var(--ea-ink-muted);
+}
+
+.md-typeset .agent-list dd p {
+  margin: 0;
+}
+
+/* Brede schermen: naam en zin naast elkaar */
+@media screen and (min-width: 45em) {
+  .md-typeset .agent-list dl {
+    display: grid;
+    grid-template-columns: minmax(0, 16.5em) minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .md-typeset .agent-list dt,
+  .md-typeset .agent-list dd {
+    padding: 0.75em 0;
+    border-bottom: 1px solid var(--ea-line);
+  }
+  .md-typeset .agent-list dt {
+    padding-right: 1.5em;
+  }
+}
+
+/* ---------- Agentdetailpagina ---------- */
+.md-typeset .back-link {
+  display: inline-block;
+  font-size: 0.88em;
+  margin-bottom: 0.8em;
+}
+
+.md-typeset .agent-lead {
+  font-size: 1.02em;
+}
+
+.md-typeset .agent-meta dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.25em;
+  row-gap: 0.35em;
+  margin: 0;
+}
+
+.md-typeset .agent-meta dt {
+  font-weight: 400;
+  color: var(--ea-ink-muted);
+  margin: 0;
+}
+
+.md-typeset .agent-meta dd {
+  margin: 0;
+}
+
+.md-typeset .agent-meta dd p {
+  margin: 0;
+}
+
+/* Tabellen in instructies kunnen breed zijn: horizontaal scrollen */
+.md-typeset__scrollwrap {
+  margin: 1em 0;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.82em;
+  border: 1px solid var(--ea-line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--ea-paper-deep);
+  color: var(--ea-ink);
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--ea-line);
+}
+
+/* ---------- Voet ---------- */
+.md-footer {
+  border-top: 1px solid var(--ea-line);
+}
+
+.md-footer-meta {
+  background-color: var(--ea-paper);
+}
+
+.md-footer-meta__inner {
+  padding: 0.4rem 0.8rem;
+}
+
+.md-copyright {
+  color: var(--ea-ink-muted);
+}
+
+/* ---------- Toegankelijkheid ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .md-typeset a {
+    text-decoration: underline;
+  }
+  .md-typeset .agent-list dt,
+  .md-typeset .agent-list dd {
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  .md-header,
+  .md-footer,
+  .back-link {
+    display: none;
+  }
+  .md-typeset a {
+    color: var(--ea-ink);
+  }
+}

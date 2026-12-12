@@ -1,0 +1,13 @@
+{#-
+  Gedeelde paginalayout voor alle pagina's van de site.
+  Breidt de basislayout van mkdocs-material uit met de faviconlinks.
+  Alle paden gaan via het filter `url`, zodat ze ook werken onder het
+  projectpad van GitHub Pages (bijvoorbeeld /entoli-claude-agents/agents/...).
+-#}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <link rel="icon" type="image/svg+xml" href="{{ 'assets/favicon.svg' | url }}">
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
+  <meta name="theme-color" content="#0E4A55">
+{% endblock %}

@@ -1,0 +1,121 @@
+# ===================================
+# Geheimen & lokale configuratie
+# ===================================
+infra/.env
+
+# ===================================
+# Werkruimte (runtime / tijdelijk)
+# ===================================
+temp/
+logs/
+canon/
+concepts/
+
+# Agent execution-bestanden (lokale runtime)
+executions/*.md
+executions/*.yaml
+!executions/README.md
+
+# ===================================
+# Python
+# ===================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+venv/
+env/
+ENV/
+.venv/
+
+*.egg-info/
+dist/
+build/
+coverage/
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ===================================
+# Node / npm
+# ===================================
+node_modules/
+
+# ===================================
+# Editor / IDE
+# ===================================
+*.code-workspace
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+\#*\#
+.\#*
+
+# ===================================
+# Besturingssysteem
+# ===================================
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+.directory
+.Trash-*
+
+# ===================================
+# Git
+# ===================================
+*.orig
+*.rej
+*.patch
+
+# ===================================
+# Diversen
+# ===================================
+*.bak
+*.backup
+*~
+*.log
+
+# ── IDE / editor specifiek ──
+# Persoonlijke VS Code-instellingen blijven lokaal; de taken horen bij de workspace.
+.vscode/*
+!.vscode/tasks.json
+.idea/
+*.sw?
+
+# ── OS-gerelateerde files ──
+.DS_Store
+Thumbs.db
+
+# ── Secrets & lokale config ──
+.env
+.env.*
+flyway-local.conf   # contains local credentials — never commit
+
+# ── Database tooling ──
+db/schema/          # volledige schema-dumps, afleidbaar uit migraties
+db/model/*.tmp      # tijdelijke exportbestanden
+db/backups/
+*.pg_dump
+
+# ── Test- of previewdatabases ──
+*.sqlite
+*.h2.db
+node_modules
+
+# ── bat-files
+push.bat
+mks.bat
+
+# ── MkDocs-build ──
+site/

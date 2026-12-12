@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scriptregister</title>
+<script type="application/yaml" id="frontmatter">
+type: working-material
+name: Scriptregister entoli-claude-agents
+status: concept
+language: nl
+authoritative-form: self
+created: 2026-10-31
+last-modified: 2026-12-12
+change-summary: >
+  Stand 2026-12-12, afgestemd op de huidige register-beheerder.md. Het register omvat alleen scripts onder scripts/: scripts/mkdocs_agent_pages.py en nieuw scripts/registers_feiten.py (sectie 5, aanroep door register-beheerder, script-schrijver en python-kwaliteitsbeheerder in sectie 8). mks.bat (sectie 5) en temp/render_favicon.py (sectie 7) vallen buiten het bereik; de rijen zijn niet verwijderd en staan als bevinding in sectie 9, met een voorstel aan de gebruiker voor de secties 6 en 7. Sectie 8 en 9 bijgewerkt op de gewijzigde agentdefinities; de oude naam scriptregister-beheerder staat alleen nog als vermelding van de hernoeming. Configuratieverwijzingen: .vscode/settings.json:4 (script bestaat niet), mkdocs.yml:33, .gitignore:117-118, mkdocs.yml:9; scripts/git-clean.md (destructieve Git-opdrachten); geen opruimkandidaten.
+</script>
+<style>
+:root {
+  --bg: #ffffff; --fg: #1d2330; --muted: #5b6475; --line: #dde2ea;
+  --head: #f3f5f9; --accent: #2f5d8a; --warn-bg: #fff6e0; --warn-line: #e3b74a;
+  --tag-bg: #e8eef6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14181f; --fg: #e3e7ee; --muted: #9aa3b2; --line: #2c3340;
+    --head: #1c222c; --accent: #8db8e3; --warn-bg: #2d2615; --warn-line: #8a6d24;
+    --tag-bg: #233041;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14181f; --fg: #e3e7ee; --muted: #9aa3b2; --line: #2c3340;
+  --head: #1c222c; --accent: #8db8e3; --warn-bg: #2d2615; --warn-line: #8a6d24;
+  --tag-bg: #233041;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 1.7rem; margin: 0 0 4px; }
+h2 { font-size: 1.2rem; margin: 40px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); }
+p.lead { color: var(--muted); margin: 0 0 16px; }
+.note { background: var(--warn-bg); border-left: 4px solid var(--warn-line); padding: 10px 14px; margin: 16px 0; }
+nav ul { columns: 2; padding-left: 18px; margin: 8px 0 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.92rem; }
+th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid var(--line); }
+th { background: var(--head); font-weight: 600; }
+td:first-child { white-space: nowrap; }
+code { font: 0.86rem/1.4 ui-monospace, Consolas, monospace; }
+.tag { display: inline-block; font-size: 0.75rem; padding: 1px 7px; border-radius: 9px; background: var(--tag-bg); color: var(--accent); white-space: nowrap; }
+.tag.warn { background: var(--warn-bg); color: inherit; border: 1px solid var(--warn-line); }
+a { color: var(--accent); }
+@media (max-width: 640px) { nav ul { columns: 1; } td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Scriptregister</h1>
+<p class="lead">Overzicht van de scripts onder <code>scripts/</code> in de workspace <code>entoli-claude-agents</code>, stand 2026-12-12. Scripts in de hoofdmap, onder <code>temp/</code> en onder <code>tests/</code> horen niet in dit register. De repository heeft nog geen commits (<code>git log</code> kent geen revisie); alle bestanden zijn nog niet gecommit. Onder <code>scripts/</code> staan twee scripts: <code>scripts/mkdocs_agent_pages.py</code> en <code>scripts/registers_feiten.py</code>. Twee oudere rijen, <code>mks.bat</code> (sectie 5) en <code>temp/render_favicon.py</code> (sectie 7), beschrijven scripts buiten het bereik; ze staan er nog tot de gebruiker beslist (sectie 9). Dit register staat in <code>docs/registers/</code> en wordt via de MkDocs-site gepubliceerd; zie sectie 9. Het agentregister is een apart bestand; zie het agentregister voor de agentdefinities.</p>
+
+<div class="note">
+<strong>Status.</strong> Dit is ondersteunende documentatie bij de scripts in deze workspace. Het heeft geen gezag en is geen bron voor besluiten.
+De beschrijvingen zijn samengevat uit de docstrings en argumenten van elk script; het gedrag is niet uitgevoerd of getest.
+</div>
+
+<p><strong>Legenda.</strong>
+<span class="tag">CLI</span> zelfstandig uit te voeren ·
+<span class="tag">module</span> bibliotheek die andere scripts importeren ·
+<span class="tag">task</span> aangeroepen vanuit <code>.vscode/tasks.json</code>, een Git-hook of een GitHub-workflow ·
+<span class="tag warn">let op</span> bevinding, zie de laatste sectie.</p>
+
+<p><strong>Kolom "Gebruik en Git".</strong> <em>call</em> = een opdrachtregel die het script uitvoert (taak, hook, workflow, mkdocs-configuratie of opdracht in een agentdefinitie); <em>import</em> = een Python-<code>import</code>; <em>vermelding</em> = alleen documentatie (telt niet als gebruik). Elke verwijzing heeft pad en regelnummer. <em>Git</em> = laatste gecommitte wijziging; "niet gecommit" betekent dat het bestand nog geen Git-datum heeft. Tenzij anders vermeld zijn <strong>herkomst</strong>, <strong>levenscyclus</strong> en <strong>laatst aantoonbaar uitgevoerd</strong> <em>onbekend</em>: er is geen herkomstverklaring, geen metadatanotitie (<code>*.meta.md</code>) en geen gedateerd uitvoeringslog. De Git-datum is geen run-bewijs.</p>
+
+<nav>
+<strong>Inhoud</strong>
+<ul>
+<li><a href="#semantiek">1. Semantic Graph, registers en documenten</a></li>
+<li><a href="#datamodellen">2. Datamodellen: transformatie en validatie</a></li>
+<li><a href="#visualisatie">3. Visualisatie</a></li>
+<li><a href="#archi">4. Archi-modellen</a></li>
+<li><a href="#overig">5. Overig en hoofdmap</a></li>
+<li><a href="#tests">6. Tests</a></li>
+<li><a href="#temp">7. Scripts onder temp/</a></li>
+<li><a href="#agents">8. Scripts gebruikt door agents</a></li>
+<li><a href="#bevindingen">9. Bevindingen</a></li>
+</ul>
+</nav>
+
+<h2 id="semantiek">1. Semantic Graph, registers en documenten</h2>
+<p>Geen scripts in de werkboom (2026-12-12).</p>
+
+<h2 id="datamodellen">2. Datamodellen: transformatie en validatie</h2>
+<p>Geen scripts in de werkboom (2026-12-12).</p>
+
+<h2 id="visualisatie">3. Visualisatie</h2>
+<p>Geen scripts in de werkboom (2026-12-12).</p>
+
+<h2 id="archi">4. Archi-modellen</h2>
+<p>Geen scripts in de werkboom (2026-12-12).</p>
+
+<h2 id="overig">5. Overig en hoofdmap</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Script</th><th>Doel</th><th>Aanroep</th><th>Soort</th><th>Gebruik en Git</th></tr></thead>
+<tbody>
+<tr><td><code>mks.bat</code></td><td>Stopt elk proces dat luistert op poort 8000 (<code>mks.bat:7</code>) en start daarna de lokale MkDocs-preview (<code>mks.bat:9</code>). Wijzigt: beëindigt lopende processen op poort 8000. Metadataheader volgens <code>CLAUDE.md</code> ontbreekt; alleen commentaar in <code>mks.bat:4-6</code>.</td><td><code>mks.bat</code> zonder argumenten; voert <code>python -m mkdocs serve -a 127.0.0.1:8000</code> uit.</td><td><span class="tag">CLI</span></td><td><span class="tag warn">let op</span> Buiten het bereik van dit register (hoofdmap, geen script onder <code>scripts/</code>); de rij blijft staan tot de gebruiker beslist, zie sectie 9. Gebruikers (call of import): geen gevonden. Configuratieverwijzing: <code>.gitignore:118</code> (negeert het bestand). Afhankelijkheden: <code>powershell</code> en <code>python</code> met <code>mkdocs</code> (<code>mks.bat:7</code>, <code>mks.bat:9</code>); de gestarte <code>mkdocs serve</code> laadt de hook uit <code>mkdocs.yml:33</code>. Herkomst: <em>onbekend</em>. Levenscyclus: <em>onbekend</em>. Git: onbekend (niet gecommit), en git-ignored. Laatst aantoonbaar uitgevoerd: <em>onbekend</em>.</td></tr>
+<tr><td><code>scripts/mkdocs_agent_pages.py</code></td><td>MkDocs-hook: genereert per <code>.claude/agents/*.md</code> een pagina <code>agents/&lt;name&gt;.md</code> en waarschuwt als een agent niet in de agentlijst van <code>docs/index.md</code> staat. Wijzigt: niets (alleen de bestandenlijst in het geheugen van MkDocs).</td><td>Via <code>hooks: [scripts/mkdocs_agent_pages.py]</code> in <code>mkdocs.yml</code>; hookfuncties <code>on_files</code> en <code>on_page_markdown</code>.</td><td><span class="tag">module</span> <span class="tag">task</span></td><td>Gebruikers (call, indirect: de opdrachtregel noemt het script niet, mkdocs laadt het): <code>.github/workflows/pages.yml:29</code> (<code>mkdocs build --strict --site-dir site</code>) en <code>mks.bat:9</code> (<code>python -m mkdocs serve</code>); het script staat als hook in <code>mkdocs.yml:32-33</code> (configuratieverwijzing, zie sectie 9). Vermeldingen: <code>README.md:14</code>, <code>.github/workflows/pages.yml:27</code>, <code>.claude/agents/agent-smid.md:49</code>, <code>.claude/agents/register-beheerder.md:78</code> en <code>:185</code>, en een verwijzing in commentaar in <code>scripts/registers_feiten.py:685</code>. Geen import door een ander script. Afhankelijkheden: Python 3.11+, <code>mkdocs</code> 1.6, PyYAML (<code>scripts/mkdocs_agent_pages.py:11</code>, <code>:24-25</code>). Herkomst: door Claude gemaakt (herkomstverklaring in de header: <code>script-schrijver</code>, 2026-12-12, <code>scripts/mkdocs_agent_pages.py:6</code>). Levenscyclus: herbruikbaar (header, <code>scripts/mkdocs_agent_pages.py:13</code>); een uitspraak <code>vast</code> of <code>tijdelijk</code> ontbreekt. Git: onbekend (niet gecommit; wel gestaged). Laatst aantoonbaar uitgevoerd: <em>onbekend</em> (<code>temp/site/</code> bevat geen map <code>agents/</code> en dus geen uitvoer van deze hook).</td></tr>
+<tr><td><code>scripts/registers_feiten.py</code></td><td>Levert de mechanische feiten voor het bijwerken van het script- en agentregister: scriptinventaris onder <code>scripts/</code>, gebruikers per script, afwijkingen tussen register en werkboom, agentinventaris met templatecontrole en de registercontrole van een register (<code>scripts/registers_feiten.py:5</code>). Oordeelt niet: doel, herkomst, levenscyclus en opruimkandidaat blijven aan <code>register-beheerder</code>. Wijzigt: niets, behalve het bestand dat <code>--output</code> noemt (<code>scripts/registers_feiten.py:12</code>).</td><td><code>python scripts/registers_feiten.py {scripts,gebruikers,afwijkingen,agents,registercontrole,alles}</code> met opties <code>--root</code>, <code>--scriptregister</code>, <code>--agentregister</code>, <code>--pad</code>, <code>--agent</code>, <code>--json</code> en <code>--output</code>; <code>registercontrole</code> krijgt registerpaden als argument (<code>scripts/registers_feiten.py:8</code>). Afsluitcode 1 bij een afwijking, 2 bij een gebruiksfout (<code>scripts/registers_feiten.py:10</code>).</td><td><span class="tag">CLI</span></td><td>Gebruikers (call): <code>.claude/agents/register-beheerder.md:93</code>, <code>:110</code>, <code>:121</code>, <code>:164</code>, <code>:180</code> (subcommando's <code>scripts</code>, <code>afwijkingen</code>, <code>gebruikers</code>, <code>agents</code>) en <code>:223-224</code> (<code>registercontrole</code>, opdracht in een codeblok in stap 10; de mechanische indeling van <code>gebruikers</code> noemt die twee regels vermelding, de bron geldt); <code>.claude/agents/script-schrijver.md:51</code> en <code>:116</code> en <code>.claude/agents/python-kwaliteitsbeheerder.md:62</code> en <code>:127</code>, alleen <code>registercontrole</code>. Import: geen. Taak, hook of workflow: geen (<code>.vscode/tasks.json:3</code> is leeg), dus geen label <code>task</code>. Vermeldingen: <code>.claude/agents/register-beheerder.md:11</code>, <code>:37</code>, <code>:38</code>, <code>:45</code>; <code>.claude/agents/script-schrijver.md:26</code>, <code>:28</code>; <code>.claude/agents/python-kwaliteitsbeheerder.md:32</code>. Configuratieverwijzing: geen. Afhankelijkheden: Python 3.11+, PyYAML, <code>git</code> voor <code>log</code> en <code>status</code> (<code>scripts/registers_feiten.py:11</code>, <code>:29</code>). Herkomst: door Claude gemaakt (herkomstverklaring in de header: <code>script-schrijver</code>, 2026-12-12, <code>scripts/registers_feiten.py:6</code>). Levenscyclus: herbruikbaar (<code>scripts/registers_feiten.py:13</code>); een uitspraak <code>vast</code> of <code>tijdelijk</code> ontbreekt. De headervelden volgen <code>CLAUDE.md</code>; <code>Aanroeppunten</code> zegt "geen bekend" (<code>scripts/registers_feiten.py:14</code>), terwijl de agentdefinities hierboven het script aanroepen: die header is verouderd. Git: onbekend (niet gecommit; niet gestaged: <code>??</code>). Laatst aantoonbaar uitgevoerd: <em>onbekend</em> (geen gedateerd uitvoerbestand; een run in deze sessie zonder <code>--output</code> laat geen bewijs achter).</td></tr>
+</tbody></table></div>
+<p><code>scripts/git-clean.md</code> is een Markdown-bestand met Git-opdrachten en geen script; zie sectie 9. Er zijn geen Git-hooks (<code>.git/hooks/</code> bevat alleen <code>*.sample</code>).</p>
+
+<h2 id="tests">6. Tests</h2>
+<p>Er is geen map <code>tests/</code> en er zijn geen testbestanden in de werkboom (2026-12-12).</p>
+
+<h2 id="temp">7. Scripts onder temp/</h2>
+<p><code>temp/</code> is git-ignored werkmateriaal (<code>.gitignore:9</code>) en heeft geen gezag (<code>CLAUDE.md:19</code>). Het bevat op 2026-12-12 één script, <code>temp/render_favicon.py</code>, naast <code>temp/site/</code> (uitvoer van <code>mkdocs build</code>, buiten de inventaris), <code>temp/shots/</code> (afbeeldingen) en twee afbeeldingen <code>temp/favicon-preview-16.png</code> en <code>temp/favicon-preview-256.png</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Script</th><th>Doel</th><th>Aanroep</th><th>Soort</th><th>Gebruik en Git</th></tr></thead>
+<tbody>
+<tr><td><code>temp/render_favicon.py</code></td><td>Tekent de geometrie van het favicon op een raster van 16 eenheden en schaalt met een geheel getal (nearest neighbour) naar PNG-bestanden, zonder SVG-parser (<code>temp/render_favicon.py:3-5</code>). Wijzigt: <code>docs/assets/favicon-32.png</code>, <code>docs/assets/apple-touch-icon.png</code>, <code>temp/favicon-preview-16.png</code>, <code>temp/favicon-preview-256.png</code>, bestaande bestanden worden overschreven (<code>temp/render_favicon.py:12</code>, <code>:44-49</code>).</td><td><code>python temp/render_favicon.py</code>, zonder argumenten (<code>temp/render_favicon.py:8</code>); er is geen <code>argparse</code>.</td><td><span class="tag">CLI</span> tijdelijk</td><td>Gebruikers (call of import): geen gevonden; vermelding alleen in dit register. Afhankelijkheden: Python 3.11+, Pillow (<code>temp/render_favicon.py:11</code>, <code>:20</code>). Herkomst: door Claude gemaakt (herkomstverklaring in de header: <code>script-schrijver</code>, 2026-12-12, <code>temp/render_favicon.py:6</code>). Levenscyclus: tijdelijk (<code>temp/render_favicon.py:13</code>); opruimvoorwaarde: "oplevering van de sitestijl" (<code>temp/render_favicon.py:14</code>), of die voorwaarde is verlopen is <em>onbekend</em>. Git: onbekend (niet gecommit), en git-ignored (<code>.gitignore:9</code>). Laatst aantoonbaar uitgevoerd: <em>onbekend</em>: de uitvoerbestanden <code>temp/favicon-preview-16.png</code> en <code>temp/favicon-preview-256.png</code> hebben geen eigen datum van het script.</td></tr>
+</tbody></table></div>
+
+<h2 id="agents">8. Scripts gebruikt door agents</h2>
+<p>Eén script uit de werkboom wordt door agents aangeroepen: <code>scripts/registers_feiten.py</code>. Elke aanroep staat als opdracht in de werkwijze van een agentdefinitie.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Script</th><th>Agent</th><th>Aanroep (subcommando) en bewijs</th></tr></thead>
+<tbody>
+<tr><td><code>scripts/registers_feiten.py</code></td><td><code>register-beheerder</code></td><td>Alle subcommando's, in de Bash-lijst (<code>.claude/agents/register-beheerder.md:93</code>): <code>scripts</code> en <code>afwijkingen</code> (<code>:110</code>), <code>gebruikers</code> (<code>:121</code>, <code>:180</code>), <code>agents</code> (<code>:164</code>) en <code>registercontrole</code> voor beide registers (<code>:223-224</code>).</td></tr>
+<tr><td><code>scripts/registers_feiten.py</code></td><td><code>script-schrijver</code></td><td>Alleen <code>registercontrole</code> op het scriptregister (<code>.claude/agents/script-schrijver.md:51</code>, <code>:116</code>).</td></tr>
+<tr><td><code>scripts/registers_feiten.py</code></td><td><code>python-kwaliteitsbeheerder</code></td><td>Alleen <code>registercontrole</code> op het scriptregister (<code>.claude/agents/python-kwaliteitsbeheerder.md:62</code>, <code>:127</code>).</td></tr>
+<tr><td><code>scripts/registers_feiten.py</code></td><td><code>agent-smid</code></td><td>Geen aanroep.</td></tr>
+</tbody></table></div>
+<p>Overige <code>Bash</code>-opdrachten van de agents noemen geen bestaand script: een inline <code>python -c</code> en <code>mv</code> (<code>.claude/agents/agent-smid.md:61</code>, <code>:63</code>), <code>python &lt;script&gt;</code> voor een script in scope (<code>.claude/agents/python-kwaliteitsbeheerder.md:57</code>) of voor het script dat <code>script-schrijver</code> zelf schreef (<code>.claude/agents/script-schrijver.md:48</code>), en <code>git</code>- en <code>cp</code>-opdrachten. <code>scripts/mkdocs_agent_pages.py</code> staat in <code>.claude/agents/agent-smid.md:49</code> en <code>.claude/agents/register-beheerder.md:78</code> en <code>:185</code> alleen als vermelding. <code>.github/agents/</code> en <code>.github/prompts/</code> bestaan niet. Het commando <code>python scripts/check_register_links.py</code> in <code>.claude/agents/script-schrijver.md:89</code> (met de voorbeeldrij op <code>:107</code>) is een voorbeeld in de instructies; dat script bestaat niet en is geen call op een bestaand script. Zie het agentregister, sectie 4, voor de overdracht tussen de agents.</p>
+
+<h2 id="bevindingen">9. Bevindingen</h2>
+<p>Stand 2026-12-12. Basis: <code>python scripts/registers_feiten.py scripts</code>, <code>gebruikers</code> en <code>afwijkingen</code> (revisie: geen commit), aangevuld met een lezing van de bronnen. Onder <code>scripts/</code> staan twee scripts, beide in het register en aanwezig: <code>scripts/mkdocs_agent_pages.py</code> en <code>scripts/registers_feiten.py</code> (sectie 5). Er zijn geen <code>scripts/hooks/</code> en geen Git-hooks. Het register bevat nog twee rijen voor scripts buiten het bereik: <code>mks.bat</code> en <code>temp/render_favicon.py</code> (zie hieronder). Er is geen commit, dus geen revisie, geen controle op verplaatsing en geen <code>Co-Authored-By</code>-controle; herkomst volgt daarom uit de headers.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Script</th><th>Open bevinding</th></tr></thead>
+<tbody>
+<tr><td><code>.vscode/tasks.json</code></td><td><code>.vscode/tasks.json:3</code> bevat <code>"tasks": []</code>; geen enkel script heeft dus een taak.</td></tr>
+<tr><td><code>.github/workflows/pages.yml</code></td><td>De enige workflow draait <code>mkdocs build --strict --site-dir site</code> (<code>.github/workflows/pages.yml:29</code>); die opdracht noemt geen script, maar mkdocs laadt daarbij de hook <code>scripts/mkdocs_agent_pages.py</code> (<code>mkdocs.yml:32-33</code>); <code>--strict</code> laat een waarschuwing van die hook de build laten falen. De workflow is zelf geen scriptbestand in het register.</td></tr>
+<tr><td><code>scripts/runners/entoli_agent_runner.py</code> <span class="tag warn">let op</span></td><td>Configuratieverwijzing: <code>.vscode/settings.json:4</code> noemt dit pad bij <code>entoli.agent.runner</code> (<code>"mode": "after-every-action"</code>, regel 5). Het bestand en de map <code>scripts/runners/</code> bestaan niet (2026-12-12). Geen gebruiker: of een extensie het script daadwerkelijk start, is <em>onbekend</em>. <code>.vscode/settings.json</code> is git-ignored (<code>.gitignore:91</code>, alleen <code>.vscode/tasks.json</code> is uitgezonderd op regel 92) en dus lokaal; het is met <code>Read</code> gelezen. Er is geen verplaatsing aantoonbaar (geen commits). Geen opruimkandidaat: het is geen script in de werkboom.</td></tr>
+<tr><td><code>scripts/git-clean.md</code> <span class="tag warn">let op</span></td><td>Markdown met uitvoerbare, destructieve Git-opdrachten: <code>git checkout --orphan version-0.1</code> (regel 2), <code>git branch -D main</code> (regel 14) en <code>git push origin main --force</code> (regel 18); daarnaast <code>git add .</code>, <code>git commit</code>, <code>git tag</code> en <code>git push origin v0.1</code> (regels 5-19). Geen script en niet als script opgenomen. Er is geen aanroep, import of vermelding elders in de werkboom gevonden. Herkomst en levenscyclus: <em>onbekend</em>. Git: onbekend (niet gecommit).</td></tr>
+<tr><td><code>.gitignore</code> <span class="tag warn">let op</span></td><td>Configuratieverwijzingen: <code>.gitignore:117</code> negeert <code>push.bat</code>; dat bestand bestaat (hoofdmap, buiten het bereik van dit register, geen verdere bevinding). <code>.gitignore:118</code> negeert <code>mks.bat</code>; dat bestand bestaat ook, wordt daardoor nooit gecommit en heeft nooit een Git-datum.</td></tr>
+<tr><td>Rijen buiten het bereik <span class="tag warn">let op</span></td><td><code>afwijkingen</code> meldt twee registerrijen voor scripts buiten <code>scripts/</code>: <code>mks.bat</code> (sectie 5) en <code>temp/render_favicon.py</code> (sectie 7). Ze zijn niet verwijderd; de gebruiker beslist. Sectie 6 (tests) bevat geen rijen en beschrijft een map die niet bestaat; sectie 7 bestaat alleen voor <code>temp/render_favicon.py</code>. Voorstel voor de gebruiker: de secties 6 en 7 schrappen of hernoemen, en de twee rijen laten vervallen.</td></tr>
+<tr><td><code>mks.bat</code> <span class="tag warn">let op</span></td><td>Hoofdmap, buiten het bereik (zie hierboven). De metadataheader met velden uit <code>CLAUDE.md</code> ontbreekt (alleen commentaar in <code>mks.bat:4-6</code>); aanvullen is werk voor <code>script-schrijver</code>, als de gebruiker het script wil houden. Het commentaar in <code>mks.bat:5-6</code> noemt "de hooks" van MkDocs; <code>mkdocs.yml:32-33</code> bevat een <code>hooks</code>-sleutel met <code>scripts/mkdocs_agent_pages.py</code>, dus het commentaar klopt met de configuratie.</td></tr>
+<tr><td><code>scripts/mkdocs_agent_pages.py</code> <span class="tag warn">let op</span></td><td>Configuratieverwijzing: <code>mkdocs.yml:32-33</code> (sleutel <code>hooks</code>); het script bestaat. De header volgt <code>CLAUDE.md</code> en staat in het register (sectie 5). Gerelateerd: <code>docs/index.md:20-30</code> bevat per agent een link naar <code>agents/&lt;naam&gt;.md</code>; de hook waarschuwt als er een agent mist (<code>scripts/mkdocs_agent_pages.py:140-142</code>). Alle vier de agentdefinities staan in die lijst.</td></tr>
+<tr><td><code>scripts/registers_feiten.py</code> <span class="tag warn">let op</span></td><td>Nieuw in het register (sectie 5). (1) De header zegt <code>Aanroeppunten: geen bekend</code> (<code>scripts/registers_feiten.py:14</code>), maar <code>.claude/agents/register-beheerder.md:93</code>, <code>.claude/agents/script-schrijver.md:51</code> en <code>.claude/agents/python-kwaliteitsbeheerder.md:62</code> roepen het aan; aanpassen is werk voor <code>script-schrijver</code>. (2) <code>gebruikers</code> deelt de opdrachtregels <code>.claude/agents/register-beheerder.md:223-224</code> in als vermelding terwijl ze een aanroep in de werkwijze zijn (codeblok in stap 10); de bron geldt. Aanpassing van de indeling is werk voor <code>script-schrijver</code>. (3) <code>agents</code> en <code>afwijkingen</code> eindigen met code 1 bij minstens een afwijking (<code>scripts/registers_feiten.py:10</code>); op deze stand gebeurt dat om de afwijkingen in de registers zelf, niet door een fout in het script. Een inhoudelijke codebeoordeling hoort bij <code>python-kwaliteitsbeheerder</code>.</td></tr>
+<tr><td><code>temp/render_favicon.py</code> <span class="tag warn">let op</span></td><td>Buiten het bereik (<code>temp/</code>, zie hierboven). Tijdelijk script met opruimvoorwaarde "oplevering van de sitestijl" (<code>temp/render_favicon.py:14</code>); het schrijft naar <code>docs/assets/favicon-32.png</code> en <code>docs/assets/apple-touch-icon.png</code> (<code>temp/render_favicon.py:44-47</code>), bestanden die <code>mkdocs.yml:26</code> en de site gebruiken. Geen aanroep, import of taak gevonden. Geen opruimkandidaat: of de voorwaarde verlopen is, is niet met bewijs vast te stellen.</td></tr>
+<tr><td><code>docs/registers/scripts.register.html</code></td><td>Verplaatsing: dit register stond op <code>docs/scripts.register.html</code> (eerder <code>scripts/scripts.register.html</code>); die paden bestaan niet meer (2026-12-12). Git-bewijs voor de verplaatsing ontbreekt (geen commits, dus geen <code>git log --follow</code>); de grond is de opdracht van de gebruiker. Het register staat nu in <code>docs_dir</code> (<code>mkdocs.yml:8</code>) en wordt via de MkDocs-site gepubliceerd; alleen <code>docs/</code> komt op de site, scriptpaden staan daarom als <code>&lt;code&gt;</code> en niet als link. Padcontrole 2026-12-12: <code>CLAUDE.md</code>, <code>README.md</code>, <code>docs/index.md</code>, <code>mkdocs.yml</code> en de agentdefinities in <code>.claude/agents/</code> bevatten de oude paden niet. Verwijzingen naar het nieuwe pad (vermelding, geen gebruik): <code>CLAUDE.md:27</code> en <code>:36</code>, <code>README.md:13</code>, <code>docs/index.md:37</code> (relatieve verwijzing <code>registers/scripts.register.html</code>), <code>.claude/agents/script-schrijver.md:7</code>, <code>:25</code>, <code>:33</code>, <code>:125</code>, <code>.claude/agents/python-kwaliteitsbeheerder.md:29</code>, <code>:37</code> en <code>.claude/agents/register-beheerder.md:4</code>, <code>:24</code>, <code>:34</code>, <code>:240</code>.</td></tr>
+<tr><td>Hernoeming van de agent</td><td>De agent heette eerder <code>scriptregister-beheerder</code> en heet nu <code>register-beheerder</code> (<code>.claude/agents/register-beheerder.md:2</code>). Er is geen definitie met de oude naam meer in de werkboom of in de Git-index (<code>git status --short</code> en <code>git ls-files</code>, 2026-12-12). Dit is een vermelding van de hernoeming; elders in dit register wijst de oude naam niet meer een actuele agent aan. <code>CLAUDE.md:27</code> en <code>:36</code> noemen <code>register-beheerder</code>.</td></tr>
+<tr><td><code>mkdocs.yml</code></td><td>Configuratieverwijzing met scriptpad: <code>mkdocs.yml:33</code> noemt <code>scripts/mkdocs_agent_pages.py</code> als hook; het script bestaat. Configuratieverwijzing zonder scriptpad: <code>mkdocs.yml:9</code> zet <code>site_dir: "site"</code>, terwijl de buildmap in de werkboom <code>temp/site/</code> is en <code>site/</code> in de hoofdmap niet bestaat. De uitvoer onder <code>temp/site/</code> is daarom als build-uitvoer buiten de inventaris gelaten; de herkomst van die map (andere <code>--site-dir</code>) is <em>onbekend</em>.</td></tr>
+</tbody></table></div>
+
+<p><strong>Git en uitvoering.</strong> De repository heeft geen commits; de laatste Git-wijziging is voor elk bestand onbekend (niet gecommit). De laatst aantoonbare uitvoering is <em>onbekend</em>: er zijn geen gedateerde uitvoeringsrapporten; <code>temp/</code> bevat naast <code>temp/render_favicon.py</code> alleen uitvoer zonder eigen datum (<code>temp/favicon-preview-16.png</code>, <code>temp/favicon-preview-256.png</code>, <code>temp/shots/</code>, <code>temp/site/</code>); dat is geen uitvoeringsbewijs.</p>
+
+<p><strong>Overlappende scripts.</strong> Beperkt. <code>scripts/mkdocs_agent_pages.py</code> en <code>scripts/registers_feiten.py</code> splitsen beide de YAML-frontmatter van een agentdefinitie (<code>scripts/mkdocs_agent_pages.py:38-52</code> en <code>scripts/registers_feiten.py:683-696</code>); het commentaar op <code>scripts/registers_feiten.py:685</code> zegt dat de regels gelijk zijn, maar met regelnummer en zonder <code>mkdocs</code>-import. Doel en gebruikers verschillen verder (site-build tegenover registerfeiten), en de verschillen in uitvoer (regelnummer) zijn bedoeld; of samenvoegen loont, beoordeelt <code>python-kwaliteitsbeheerder</code>. Een latere taak die agentfrontmatter moet lezen, hergebruikt <code>scripts/registers_feiten.py</code> (subcommando <code>agents</code>) voor feiten en <code>scripts/mkdocs_agent_pages.py</code> voor sitepagina's. Overigens: <code>mks.bat</code> start een lokale MkDocs-preview en <code>temp/render_favicon.py</code> tekent favicons; doel en gebruikers verschillen. De CI-workflow <code>.github/workflows/pages.yml:29</code> bouwt de site met <code>mkdocs build</code>; dat is een opdracht in een workflow, geen script. Voor agentpagina's hergebruikt een latere taak <code>scripts/mkdocs_agent_pages.py</code>; voor een lokale MkDocs-preview <code>mks.bat</code> (het stopt wel processen op poort 8000).</p>
+
+<p><strong>Opruimkandidaten.</strong> Geen. <code>scripts/mkdocs_agent_pages.py</code> en <code>scripts/registers_feiten.py</code> hebben een bekende gebruiker (de hook in <code>mkdocs.yml:33</code>, respectievelijk de agentdefinities in sectie 8) en geen aantoonbare vervanger. <code>mks.bat</code> en <code>temp/render_favicon.py</code> liggen buiten het bereik; ze hebben geen bekende gebruiker, maar geen enkele vermelding zegt dat ze in gebruik zijn, en een verlopen opruimvoorwaarde of vervanger is niet aangetoond. Onzeker: of "oplevering van de sitestijl" (<code>temp/render_favicon.py:14</code>) heeft plaatsgevonden.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+# MkDocs-configuratie — entoli-claude-agents
+# Lokaal bekijken: mkdocs serve
+# Publicatie: .github/workflows/pages.yml bouwt de site en publiceert die op GitHub Pages.
+
+site_name: "Entoli Claude Agents"
+site_description: "Catalogus van herbruikbare Claude Code-agents en scripts voor het Entoli-ecosysteem"
+
+docs_dir: "docs"
+site_dir: "site"
+
+theme:
+  name: "material"
+  custom_dir: "overrides"
+  language: "nl"
+  features:
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+  palette:
+    primary: "custom"
+    accent: "custom"
+  # Geen webfonts laden: de stylesheet gebruikt systeemletters.
+  font: false
+  logo: "assets/favicon.svg"
+  favicon: "assets/favicon-32.png"
+
+extra_css:
+  - stylesheets/site.css
+
+# Maakt bij het bouwen per agent in .claude/agents/ een detailpagina agents/<naam>.md.
+hooks:
+  - scripts/mkdocs_agent_pages.py
+
+extra_javascript:
+  - https://unpkg.com/mermaid@11/dist/mermaid.min.js
+
+plugins:
+  - search:
+      lang: nl
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_div_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+
+extra:
+  generator: false
+
+copyright: "Copyright &copy; 2026 Maxia Consultancy. Alle rechten voorbehouden."

@@ -20,12 +20,6 @@ Deze workspace bevat Claude Code-agents voor het Entoli-ecosysteem, met de instr
 
 Voor deze werkruimte geldt de [werkruimteconstitutie](CONSTITUTION.md). De Entoli Constitutie geldt hier niet; zij en de Canons staan in de repository `entoli-canon`, en wijzigingen daaraan gebeuren daar.
 
-## Documentatie bekijken
-
-```
-pip install mkdocs mkdocs-material
-mkdocs serve
-```
 
 ## Publicatie op GitHub Pages
 

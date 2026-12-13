@@ -37,6 +37,16 @@ Leg in de docstring of commentaarheader van elk nieuw script deze velden vast, m
 
 Python: er is geen `.venv`; draai scripts met `python` (3.11 of hoger, met PyYAML en jsonschema).
 
+## Instellingen voor de gedeelde agents
+
+De agents in `.claude/agents/` staan via `~/.claude/agents/` ook in andere repositories ter beschikking. Ze lezen hun instellingen uit de `CLAUDE.md` van de repository waarin ze werken, onder deze vaste labels. Ontbreekt een label, dan gelden de waarden hieronder als standaard.
+
+- Script register: `docs/registers/scripts.register.html`
+- Agent register: `docs/registers/agents.register.html`
+- Agent template: `templates/claude-agent.template.md`
+- Tooling workspace: `.` (deze repository)
+- Script metadata fields: zie "Nieuwe scripts".
+
 ## Agentdefinities
 
 Agents hebben een Nederlandse naam. Maak een nieuwe definitie vanuit `templates/claude-agent.template.md`.

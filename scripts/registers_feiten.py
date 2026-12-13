@@ -3,11 +3,11 @@
 registers_feiten.py — levert de mechanische feiten voor het bijwerken van het script- en agentregister.
 
 Doel: Leest de werkboom en de twee registers en rapporteert deterministisch: scriptinventaris, gebruikers per script, afwijkingen tussen register en werkboom, agentinventaris met templatecontrole, en de registercontrole. Het oordeel (doel, herkomst, levenscyclus, opruimkandidaat) laat het aan register-beheerder.
-Herkomst: script-schrijver, 2026-12-12; opdracht om de mechanische delen van register-beheerder deterministisch te maken. Uitgebreid 2026-12-12: de scriptinventaris is beperkt tot scripts/ (besluit van de gebruiker).
+Herkomst: script-schrijver, 2026-12-12; opdracht om de mechanische delen van register-beheerder deterministisch te maken. Uitgebreid 2026-12-12: de scriptinventaris is beperkt tot scripts/ (besluit van de gebruiker). Uitgebreid 2026-12-13: --template (ander of geen agenttemplate) en --agents-dir (extra agentmappen als bekende namen voor de verwijzingscontrole), zodat de agents ook in een andere repository bruikbaar zijn.
 Soort: CLI
-Aanroep: python scripts/registers_feiten.py {scripts,gebruikers,afwijkingen,agents,registercontrole,alles} [--root MAP] [--scriptregister PAD] [--agentregister PAD] [--pad SCRIPTPAD ...] [--agent NAAM ...] [--json] [--output RAPPORT.json]; registercontrole krijgt als argument de registerpaden (python scripts/registers_feiten.py registercontrole docs/registers/scripts.register.html)
-Invoer: de werkboom onder --root (standaard de bovenliggende map van scripts/): de te inventariseren scripts onder scripts/ (.py .ps1 .bat .cmd .sh en hooks onder scripts/hooks/); voor het zoeken naar gebruikers ook scripts in de hoofdmap, tests/ en temp/; .claude/agents/*.md, templates/claude-agent.template.md, CLAUDE.md, README.md, docs/, mkdocs.yml, .gitignore, .vscode/ en .github/workflows/; de registers (standaard docs/registers/scripts.register.html en docs/registers/agents.register.html); de uitvoer van git log en git status.
-Uitvoer: leesbare tekst op stdout, vast gesorteerd en zonder tijdstempels (twee runs op dezelfde werkboom geven dezelfde bytes); met --json JSON op stdout; met --output ook JSON in dat bestand. Scripts buiten scripts/ staan niet in de inventaris; een registerrij ervoor wordt gemeld als "in register maar buiten het bereik (scripts/)". Afsluitcode 0 zonder afwijking, 1 bij minstens een afwijking in afwijkingen (ook die categorie), agents of registercontrole (scripts en gebruikers geven altijd 0), 2 bij een gebruiksfout.
+Aanroep: python scripts/registers_feiten.py {scripts,gebruikers,afwijkingen,agents,registercontrole,alles} [--root MAP] [--scriptregister PAD] [--agentregister PAD] [--template PAD|none] [--agents-dir MAP ...] [--pad SCRIPTPAD ...] [--agent NAAM ...] [--json] [--output RAPPORT.json]; --template wijst het agenttemplate aan (standaard templates/claude-agent.template.md; none slaat de templatecontrole over); --agents-dir (herhaalbaar) noemt extra mappen met agentdefinities, bijvoorbeeld de agentmap van de tooling-werkruimte, waarvan de namen gelden als bekend; registercontrole krijgt als argument de registerpaden (python scripts/registers_feiten.py registercontrole docs/registers/scripts.register.html)
+Invoer: de werkboom onder --root (standaard de bovenliggende map van scripts/): de te inventariseren scripts onder scripts/ (.py .ps1 .bat .cmd .sh en hooks onder scripts/hooks/); voor het zoeken naar gebruikers ook scripts in de hoofdmap, tests/ en temp/; .claude/agents/*.md, het template (standaard templates/claude-agent.template.md, of het pad van --template), de *.md-bestanden in de mappen van --agents-dir (alleen de namen, voor de verwijzingscontrole), CLAUDE.md, README.md, docs/, mkdocs.yml, .gitignore, .vscode/ en .github/workflows/; de registers (standaard docs/registers/scripts.register.html en docs/registers/agents.register.html); de uitvoer van git log en git status.
+Uitvoer: leesbare tekst op stdout, vast gesorteerd en zonder tijdstempels (twee runs op dezelfde werkboom geven dezelfde bytes); met --json JSON op stdout; met --output ook JSON in dat bestand. Zonder --template en --agents-dir is de uitvoer ongewijzigd; met --agents-dir staan de extra mappen en namen in de agentsectie, niet in de inventaris. Scripts buiten scripts/ staan niet in de inventaris; een registerrij ervoor wordt gemeld als "in register maar buiten het bereik (scripts/)". Afsluitcode 0 zonder afwijking, 1 bij minstens een afwijking in afwijkingen (ook die categorie), agents of registercontrole (scripts en gebruikers geven altijd 0), 2 bij een gebruiksfout.
 Afhankelijkheden: Python 3.11+, PyYAML; git (alleen aangeroepen voor log en status; zonder git of commit volgt onbekend (niet gecommit))
 Wijzigt: niets, behalve het bestand dat --output noemt
 Levenscyclus: herbruikbaar
@@ -42,6 +42,7 @@ NOT_COMMITTED = "onbekend (niet gecommit)"
 DEFAULT_SCRIPTREG = "docs/registers/scripts.register.html"
 DEFAULT_AGENTREG = "docs/registers/agents.register.html"
 TEMPLATE = "templates/claude-agent.template.md"
+NO_TEMPLATE = "none"  # waarde van --template: geen templatecontrole
 REQUIRED_HEADINGS = ["Rol en resultaat", "Mandaat", "Invoer en bronnen", "Werkwijze", "Oplevering"]
 BASH_LIST_LINE = "Toegestane opdrachten met `Bash`, en geen andere:"
 TEXT_EXT = {".md", ".html", ".yml", ".yaml", ".json", ".css", ".txt", ".rst", ".toml", ".cfg", ".ini", ".code-workspace"}
@@ -695,10 +696,10 @@ def split_frontmatter(lines: list[str]) -> tuple[dict[str, Any] | None, int]:
     return None, 0
 
 
-def template_placeholders(tree: Tree) -> list[str]:
-    if not tree.exists(TEMPLATE):
+def template_placeholders(tree: Tree, template: str | None) -> list[str]:
+    if template is None or not tree.exists(template):
         return []
-    text = "\n".join(tree.lines(TEMPLATE))
+    text = "\n".join(tree.lines(template))
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     found = {" ".join(m.split()) for m in re.findall(r"<([^<>]+)>", text)}
     return sorted(f for f in found if f)
@@ -895,18 +896,55 @@ def agent_refs(tree: Tree, known: set[str]) -> list[dict[str, Any]]:
                   key=lambda o: (o["pad"], o["regel"], o["naam"], o["soort"]))
 
 
-def agents_report(tree: Tree, only: list[str] | None) -> dict[str, Any]:
-    placeholders = template_placeholders(tree)
+def resolve_template(root: Path, value: str) -> str | None:
+    """--template naar een vast pad: relatief aan root (posix) als het daarbinnen ligt, anders absoluut; 'none' geeft None."""
+    if value.strip().lower() == NO_TEMPLATE:
+        return None
+    p = Path(value)
+    if p.is_absolute():
+        return p.resolve().relative_to(root).as_posix() if _inside(root, p) else p.resolve().as_posix()
+    return value.replace("\\", "/")
+
+
+def extra_agent_names(root: Path, dirs: list[str]) -> tuple[list[str], set[str]]:
+    """Namen (frontmatter-name en bestandsnaam) uit extra agentmappen, alleen voor de verwijzingscontrole.
+    Geeft ook de vaste weergave van de mappen terug. Een map die niet bestaat is een gebruiksfout."""
+    shown: list[str] = []
+    names: set[str] = set()
+    for d in dirs:
+        p = Path(d).expanduser()
+        p = p if p.is_absolute() else root / p
+        if not p.is_dir():
+            raise UsageError(f"--agents-dir is geen map: {d}")
+        p = p.resolve()
+        shown.append(p.relative_to(root).as_posix() if _inside(root, p) else p.as_posix())
+        for f in sorted(p.glob("*.md"), key=lambda x: x.name):
+            names.add(f.stem)
+            meta, _ = split_frontmatter(read_lines(f))
+            nm = str((meta or {}).get("name") or "").strip()
+            if nm:
+                names.add(nm)
+    return sorted(set(shown)), names
+
+
+def agents_report(tree: Tree, only: list[str] | None, template: str | None = TEMPLATE,
+                  extra_dirs: list[str] | None = None) -> dict[str, Any]:
+    placeholders = template_placeholders(tree, template)
     infos = [agent_info(tree, p, placeholders) for p in tree.agents()]
     known = {i["naam"] for i in infos if i["naam"]} | {Path(i["pad"]).stem for i in infos}
     for i in infos:
         i["ontbreekt_in"] = [f for f in ("README.md", "docs/index.md")
                              if i["naam"] and (not tree.exists(f) or not mentions(tree, f, i["naam"]))]
-    refs = agent_refs(tree, known)
+    extra_shown, extra_names = extra_agent_names(tree.root, extra_dirs or [])
+    refs = agent_refs(tree, known | extra_names)
     shown = [i for i in infos if not only or i["naam"] in only or Path(i["pad"]).stem in only]
-    return {"template": TEMPLATE, "template_aanwezig": tree.exists(TEMPLATE), "agents": shown,
-            "verwijzingen_naar_onbekende_agents": refs,
-            "alle_agentnamen": sorted(known)}
+    report = {"template": template, "template_aanwezig": None if template is None else tree.exists(template), "agents": shown,
+              "verwijzingen_naar_onbekende_agents": refs,
+              "alle_agentnamen": sorted(known)}
+    if extra_dirs:
+        report["extra_agentmappen"] = extra_shown
+        report["extra_bekende_agentnamen"] = sorted(extra_names - known)
+    return report
 
 
 def agents_count(r: dict[str, Any]) -> int:
@@ -914,7 +952,7 @@ def agents_count(r: dict[str, Any]) -> int:
     for a in r["agents"]:
         n += len(a["template_afwijkingen"]) + len(a["ontbreekt_in"])
     n += sum(1 for x in r["verwijzingen_naar_onbekende_agents"] if x["telt_als_afwijking"])
-    return n + (0 if r["template_aanwezig"] else 1)
+    return n + (1 if r["template_aanwezig"] is False else 0)
 
 
 # ---------------------------------------------------------------- 5. registercontrole
@@ -1035,8 +1073,13 @@ def render_deviations(d: dict[str, Any]) -> list[str]:
 
 def render_agents(r: dict[str, Any]) -> list[str]:
     out = [f"== 4. Agentinventaris ({len(r['agents'])} agents; {agents_count(r)} afwijkingen) =="]
-    if not r["template_aanwezig"]:
+    if r["template"] is None:
+        out.append("Template: geen (--template none); de templatecontrole op plaatshouders is overgeslagen")
+    elif not r["template_aanwezig"]:
         out.append(f"AFWIJKING: {r['template']} ontbreekt")
+    if r.get("extra_agentmappen"):
+        out.append("Extra agentmappen (alleen voor de verwijzingscontrole, niet in de inventaris): "
+                   + ", ".join(r["extra_agentmappen"]) + f" ({len(r['extra_bekende_agentnamen'])} extra namen)")
     for a in r["agents"]:
         out.append(f"- {a['pad']}")
         out.append(f"    name: {a['naam']} (gelijk aan bestandsnaam: {'ja' if a['naam_gelijk_aan_bestand'] else 'NEE'})")
@@ -1090,6 +1133,10 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--root", help="hoofdmap van de repository (standaard: de map boven scripts/)")
     common.add_argument("--scriptregister", default=DEFAULT_SCRIPTREG, help="pad van het scriptregister, relatief aan --root")
     common.add_argument("--agentregister", default=DEFAULT_AGENTREG, help="pad van het agentregister, relatief aan --root")
+    common.add_argument("--template", default=TEMPLATE, metavar="PAD",
+                        help=f"agenttemplate voor de templatecontrole, relatief aan --root of absoluut (standaard {TEMPLATE}); '{NO_TEMPLATE}' slaat de templatecontrole over")
+    common.add_argument("--agents-dir", action="append", metavar="MAP",
+                        help="extra map met agentdefinities (*.md), relatief aan --root of absoluut (herhaalbaar); de namen gelden als bekend voor de verwijzingscontrole, maar de agents komen niet in de inventaris; er is geen impliciete gebruikersmap")
     common.add_argument("--json", action="store_true", help="schrijf JSON in plaats van tekst naar stdout")
     common.add_argument("--output", metavar="PAD", help="schrijf ook JSON naar dit bestand (het enige bestand dat het script schrijft)")
     p = argparse.ArgumentParser(
@@ -1158,7 +1205,7 @@ def run(args: argparse.Namespace) -> int:
         text += render_deviations(d)
         code |= 1 if deviations_count(d) else 0
     if cmd in ("agents", "alles"):
-        ar = agents_report(tree, getattr(args, "agent", None))
+        ar = agents_report(tree, getattr(args, "agent", None), resolve_template(root, args.template), args.agents_dir)
         if getattr(args, "agent", None):
             known = set(ar["alle_agentnamen"])
             bad = [n for n in args.agent if n not in known]

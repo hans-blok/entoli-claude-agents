@@ -16,6 +16,16 @@ Deze workspace bevat Claude Code-agents voor het Entoli-ecosysteem, met de instr
 | `.vscode/tasks.json` | VS Code-taken van deze workspace. |
 | `temp/` | Werkmateriaal; niet in git. |
 
+## Agents gebruiken in andere repositories
+
+Koppel de agentmap aan je gebruikersmap. Dan zijn de agents in al je repositories beschikbaar:
+
+```powershell
+New-Item -ItemType Junction -Path "$HOME\.claude\agents" -Target "C:\git\entoli-claude-agents\.claude\agents"
+```
+
+De agents lezen het pad van het scriptregister, het agentregister en het agenttemplate, en de verplichte metadatavelden uit de `CLAUDE.md` van de repository waarin ze werken. Zie de sectie "Instellingen voor de gedeelde agents" in [`CLAUDE.md`](CLAUDE.md).
+
 ## Gezaghebbende bronnen
 
 Voor deze werkruimte geldt de [werkruimteconstitutie](CONSTITUTION.md). De Entoli Constitutie geldt hier niet; zij en de Canons staan in de repository `entoli-canon`, en wijzigingen daaraan gebeuren daar.

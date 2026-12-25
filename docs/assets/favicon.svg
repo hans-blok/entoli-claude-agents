@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
-  <title>Entoli Claude Agents</title>
+  <title>Entoli AI-agent</title>
   <rect width="16" height="16" fill="#0E4A55"/>
-  <rect x="3" y="4" width="8" height="2" fill="#F4EBD9"/>
-  <rect x="3" y="8" width="5" height="2" fill="#F4EBD9"/>
-  <rect x="10" y="10" width="3" height="3" fill="#F4EBD9"/>
+  <rect x="7" y="1" width="2" height="2" fill="#F4EBD9"/>
+  <rect x="7" y="3" width="2" height="1" fill="#F4EBD9"/>
+  <rect x="3" y="4" width="10" height="8" fill="#F4EBD9"/>
+  <rect x="2" y="6" width="1" height="3" fill="#F4EBD9"/>
+  <rect x="13" y="6" width="1" height="3" fill="#F4EBD9"/>
+  <rect x="5" y="6" width="2" height="2" fill="#0E4A55"/>
+  <rect x="9" y="6" width="2" height="2" fill="#0E4A55"/>
+  <rect x="6" y="9" width="4" height="1" fill="#0E4A55"/>
+  <rect x="4" y="13" width="8" height="2" fill="#F4EBD9"/>
 </svg>

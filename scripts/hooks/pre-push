@@ -1,0 +1,37 @@
+#!/bin/sh
+# pre-push — houdt het agentregister bij en breekt de push af als het verouderd was.
+#
+# Doel: Controleert voor een push of docs/registers/agents.register.html overeenkomt met .claude/agents/*.md. Is het verouderd, dan werkt het het register bij en breekt het de push af; er wordt niets gecommit.
+# Herkomst: script-schrijver, 2026-12-25; opdracht om het agentregister bij een push automatisch bij te werken.
+# Soort: task
+# Aanroep: sh scripts/hooks/pre-push (door Git bij git push, na eenmalig: git config core.hooksPath scripts/hooks)
+# Invoer: de werkboom (niet de gepushte commits), via scripts/genereer_agentregister.py; de argumenten en stdin van Git worden niet gebruikt.
+# Uitvoer: meldingen op stderr. Afsluitcode 0 als het register actueel is (de push gaat door), 1 als het is bijgewerkt of de generator faalt (de push stopt).
+# Afhankelijkheden: sh (Git Bash op Windows), python 3.11+ met PyYAML, git, scripts/genereer_agentregister.py
+# Wijzigt: docs/registers/agents.register.html, alleen als het verouderd is
+# Levenscyclus: herbruikbaar
+# Aanroeppunten: Git pre-push, na het instellen van core.hooksPath
+
+register="docs/registers/agents.register.html"
+cd "$(dirname "$0")/../.." || exit 1
+exec 1>&2
+
+python scripts/genereer_agentregister.py --check
+status=$?
+
+if [ "$status" -eq 0 ]; then
+    if [ -n "$(git status --porcelain -- "$register" 2>/dev/null)" ]; then
+        echo "pre-push: let op: $register heeft wijzigingen die niet gecommit zijn."
+    fi
+    exit 0
+fi
+
+# 1 betekent verouderd; een Python-fout geeft ook 1, die vangt de tweede run hieronder af
+if [ "$status" -ne 1 ] || ! python scripts/genereer_agentregister.py --date "$(date +%Y-%m-%d)"; then
+    echo "pre-push: PUSH AFGEBROKEN: de generator van het agentregister is mislukt (zie de melding hierboven)."
+    exit 1
+fi
+
+echo "pre-push: PUSH AFGEBROKEN: het agentregister was verouderd en is bijgewerkt."
+echo "pre-push: commit $register en push opnieuw."
+exit 1

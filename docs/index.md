@@ -20,6 +20,21 @@ Zo gebruik je een agent: zet het bestand uit `.claude/agents/` in dezelfde map v
 [`agent-smid`](agents/agent-smid.md)
 :   Maakt of wijzigt een agentdefinitie op basis van het vaste template.
 
+[`artikelschrijver`](agents/artikelschrijver.md)
+:   Zet een Markdown-brontekst om in een goed leesbaar artikel voor Notion, afgestemd op de doelgroep.
+
+[`begrippen-beheerder`](agents/begrippen-beheerder.md)
+:   Houdt de Entoli-architectuurbegrippenlijst bij, zonder strijd met de canon en met definities volgens ISO 1087.
+
+[`entoli-sitebouwer`](agents/entoli-sitebouwer.md)
+:   Bouwt van Markdown een lokale MkDocs-site met de Entoli-opmaak en controleert dat die bouwt.
+
+[`handleidingschrijver`](agents/handleidingschrijver.md)
+:   Schrijft een duidelijke Nederlandse handleiding met vooraf een overzichtsdiagram, genummerde stappen en technische bijlagen.
+
+[`kennisbanksite-bouwer`](agents/kennisbanksite-bouwer.md)
+:   Bouwt van Markdown een lokale kennisbankensite met de uitstraling van de referentiesite en controleert die in de browser.
+
 [`python-kwaliteitsbeheerder`](agents/python-kwaliteitsbeheerder.md)
 :   Beoordeelt Python-code op fouten, onderhoud, snelheid en hergebruik, en wijzigt code alleen als je daarom vraagt.
 

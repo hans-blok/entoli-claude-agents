@@ -8,7 +8,7 @@ Deze workspace bevat Claude Code-agents voor het Entoli-ecosysteem, met de instr
 |---|---|
 | [`CONSTITUTION.md`](CONSTITUTION.md) | Werkruimteconstitutie: de uitgangspunten voor het maken, beheren en publiceren van agents en scripts in deze werkruimte. |
 | [`CLAUDE.md`](CLAUDE.md) | Werkinstructies en workspace-beleid voor Claude Code. |
-| [`.claude/agents/`](.claude/agents/) | Agentdefinities: `agent-smid`, `script-schrijver`, `register-beheerder` en `python-kwaliteitsbeheerder`. |
+| [`.claude/agents/`](.claude/agents/) | Agentdefinities: `agent-smid`, `script-schrijver`, `register-beheerder`, `python-kwaliteitsbeheerder`, `artikelschrijver`, `begrippen-beheerder`, `entoli-sitebouwer` en `handleidingschrijver`. |
 | [`templates/`](templates/) | Templates, waaronder [`claude-agent.template.md`](templates/claude-agent.template.md) voor een nieuwe agent. |
 | [`scripts/`](scripts/) | Scripts van deze workspace. Het overzicht staat in het scriptregister [`docs/registers/scripts.register.html`](docs/registers/scripts.register.html). |
 | [`docs/`](docs/) | Bron van de documentatiesite (MkDocs, configuratie in [`mkdocs.yml`](mkdocs.yml)). De agentpagina's worden bij het bouwen gemaakt door de hook `scripts/mkdocs_agent_pages.py`; het script- en agentregister staan in [`docs/registers/`](docs/registers/) en worden mee gepubliceerd. |

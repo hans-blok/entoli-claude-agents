@@ -2,12 +2,12 @@
 """
 mkdocs_agent_pages.py — MkDocs-hook die per agentdefinitie een detailpagina genereert.
 
-Doel: Genereert bij het bouwen per `.claude/agents/*.md` een pagina `agents/<name>.md` (gegevens uit de frontmatter, instructies uit de body) en waarschuwt als een agent niet in de agentlijst van `docs/index.md` staat.
+Doel: Genereert bij het bouwen per `.claude/agents/*.md` een pagina `agents/<name>.md` (gegevens uit de frontmatter, instructies uit de body), zet relatieve verwijzingen naar bestanden buiten `docs/` om in codetekst en waarschuwt als een agent niet in de agentlijst van `docs/index.md` staat.
 Herkomst: script-schrijver, 2026-12-12; opdracht om de site uit de agentdefinities te publiceren.
 Soort: module
 Aanroep: hooks: [scripts/mkdocs_agent_pages.py] in mkdocs.yml; wordt door `python -m mkdocs build|serve` geladen (hookfuncties on_files en on_page_markdown).
 Invoer: .claude/agents/*.md (UTF-8, YAML-frontmatter met name, description, tools, model), relatief aan de map van mkdocs.yml; de Markdown van index.md.
-Uitvoer: virtuele pagina's agents/<name>.md in de MkDocs-bestandenlijst (niet op schijf); waarschuwingen via de logger "mkdocs" (laat `--strict` falen) bij ontbrekende of ongeldige frontmatter en bij een agent die niet naar agents/<name>.md linkt vanaf index.md.
+Uitvoer: virtuele pagina's agents/<name>.md in de MkDocs-bestandenlijst (niet op schijf), waarin een link naar een pad buiten de agentmap (`../`) als codetekst staat; waarschuwingen via de logger "mkdocs" (laat `--strict` falen) bij ontbrekende of ongeldige frontmatter en bij een agent die niet naar agents/<name>.md linkt vanaf index.md.
 Afhankelijkheden: Python 3.11+, mkdocs 1.6, PyYAML
 Wijzigt: niets (alleen de bestandenlijst in het geheugen van MkDocs)
 Levenscyclus: herbruikbaar
@@ -30,6 +30,8 @@ AGENTS_DIR = Path(".claude") / "agents"
 NOT_GIVEN = "Niet opgegeven"
 _FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 _HEADING = re.compile(r"^(#{1,6}) ")
+# Link naar een pad buiten de agentmap (`../`): vanuit .claude/agents/ wijst die naar de repository, vanuit agents/ op de site buiten docs/.
+_REPO_LINK = re.compile(r"\[([^\]]+)\]\((\.\./[^)\s]*)\)")
 
 # Namen van de agents die in on_files zijn gegenereerd, voor de controle op de startpagina.
 _generated: list[str] = []
@@ -91,6 +93,23 @@ def _shift_headings(body: str, minimum: int = 3) -> str:
     return "\n".join(out)
 
 
+def _unlink_repo_paths(body: str) -> str:
+    """Zet links naar bestanden buiten de agentmap (`../...`) buiten codeblokken om in codetekst.
+
+    Die paden bestaan alleen in de repository, niet in de site; een link zou een
+    MkDocs-waarschuwing geven en op de site breken.
+    """
+    lines = body.split("\n")
+    outside = _outside_fences(lines)
+
+    def plain(m: re.Match[str]) -> str:
+        label = m.group(1)
+        return label if "`" in label else f"`{label}`"
+
+    return "\n".join(_REPO_LINK.sub(plain, line) if ok else line
+                     for line, ok in zip(lines, outside))
+
+
 def _tools_text(tools: Any) -> str:
     items = [t.strip() for t in str(tools or "").split(",") if t.strip()]
     return ", ".join(f"`{t}`" for t in items) if items else NOT_GIVEN
@@ -113,7 +132,7 @@ def _render_agent_page(meta: dict[str, Any], body: str, filename: str, name: str
         f"Model\n:   {model_text}\n\n"
         f"</div>\n\n"
         f"## Instructies\n\n"
-        f"{_shift_headings(body)}\n"
+        f"{_unlink_repo_paths(_shift_headings(body))}\n"
     )
 
 

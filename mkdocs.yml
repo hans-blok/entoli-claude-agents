@@ -20,7 +20,7 @@ theme:
   palette:
     primary: "custom"
     accent: "custom"
-  # Geen webfonts laden: de stylesheet gebruikt systeemletters.
+  # Geen webfonts van Google laden: de stylesheet laadt Open Sans zelf uit docs/assets/fonts/.
   font: false
   logo: "assets/favicon.svg"
   favicon: "assets/favicon-32.png"
@@ -65,6 +65,11 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+
+# De agentpagina's staan bewust niet in de nav: de site heeft één kolom en de startpagina linkt ernaar.
+validation:
+  nav:
+    omitted_files: ignore
 
 extra:
   generator: false

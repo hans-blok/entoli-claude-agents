@@ -1,11 +1,11 @@
 """
 update_canon_lock.py — werkt canon.lock.json van een Entoli-werkruimte bij naar een commit van entoli-canon en commit alleen dat bestand.
 
-Doel: Zet in canon.lock.json het veld "commit" op de volledige SHA van een entoli-canon-commit (standaard origin/main) en legt alleen dat bestand vast in een commit. Gebruikt dezelfde regels als generate_definition_documents.py in entoli-agents: canon-checkout via --canon-root, $ENTOLI_CANON_DIR of <werkruimte>/../entoli-canon; origin van die checkout moet gelijk zijn aan "repository" uit de lock (URL's vergeleken zonder slot-"/" en ".git"); de commit moet bestaan en op origin/main liggen. Weigert bij ongecommitte wijzigingen in canon.lock.json. Genereert geen Agents en pusht niet.
+Doel: Zet in canon.lock.json het veld "commit" op de volledige SHA (met "commit_short", de verkorte hash van 8 tekens zoals GitLab die toont, en "committed_at", het tijdstip van de commit in UTC) van een entoli-canon-commit (standaard origin/main) en legt alleen dat bestand vast in een commit. Gebruikt dezelfde regels als generate_definition_documents.py in entoli-agents: canon-checkout via --canon-root, $ENTOLI_CANON_DIR of <werkruimte>/../entoli-canon; origin van die checkout moet gelijk zijn aan "repository" uit de lock (URL's vergeleken zonder slot-"/" en ".git"); de commit moet bestaan en op origin/main liggen. Weigert bij ongecommitte wijzigingen in canon.lock.json. Genereert geen Agents en pusht niet.
 Herkomst: script-schrijver, 2026-12-13; opdracht om het bijwerken van canon.lock.json (besluit AG-017 in entoli-agents) deterministisch en als bewuste handeling uit te voeren.
 Soort: CLI
 Aanroep: python scripts/update_canon_lock.py [--workspace MAP] [--canon-root MAP] [--commit REF] [--dry-run] [--no-fetch]
-Invoer: canon.lock.json in de werkruimte (alleen "repository" en "commit"); de git-checkout van entoli-canon (--canon-root); de omgevingsvariabele ENTOLI_CANON_DIR.
+Invoer: canon.lock.json in de werkruimte ("repository", "commit", "commit_short", "committed_at"); de git-checkout van entoli-canon (--canon-root); de omgevingsvariabele ENTOLI_CANON_DIR.
 Uitvoer: meldingen in het Nederlands op stdout (oud -> nieuw en de vervolgstappen) en op stderr (fouten). Afsluitcode 0 bij gelukt of niets te doen, 1 bij een fout.
 Afhankelijkheden: Python 3.11+ (alleen standaardbibliotheek), git (via subprocess)
 Wijzigt: <werkruimte>/canon.lock.json en een commit in de werkruimte die alleen dat pad bevat (niet met --dry-run); met fetch ook de remote-tracking refs van de canon-checkout (niet met --no-fetch)
@@ -21,11 +21,13 @@ import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 LOCK_NAME = "canon.lock.json"
 CANON_ENV = "ENTOLI_CANON_DIR"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+SHORT_LEN = 8  # verkorte hash zoals GitLab die toont
 LOG_LIMIT = 30
 
 
@@ -64,15 +66,22 @@ def lees_lock(pad: Path) -> tuple[str, str, bytes]:
         raise Fout(f"{LOCK_NAME} is geen geldige JSON: {e}") from e
     if not isinstance(data, dict):
         raise Fout(f"{LOCK_NAME}: verwacht een object met 'repository' en 'commit'")
-    extra = sorted(set(data) - {"repository", "commit"})
+    extra = sorted(set(data) - {"repository", "commit", "commit_short", "committed_at"})
     if extra:
-        raise Fout(f"{LOCK_NAME}: onbekende velden {', '.join(extra)}; alleen 'repository' en 'commit' zijn toegestaan")
+        raise Fout(f"{LOCK_NAME}: onbekende velden {', '.join(extra)}; alleen 'repository', 'commit', "
+                   "'commit_short' en 'committed_at' zijn toegestaan")
     repo, commit = data.get("repository"), data.get("commit")
     if not isinstance(repo, str) or not repo:
         raise Fout(f"{LOCK_NAME}: 'repository' ontbreekt")
     if not isinstance(commit, str) or not SHA_RE.match(commit):
         raise Fout(f"{LOCK_NAME}: 'commit' is geen volledige SHA van 40 tekens")
     return repo, commit, raw
+
+
+def commit_tijd(canon: Path, sha: str) -> str:
+    """Tijdstip van de commit (committer date) in UTC, bijvoorbeeld 2026-12-22T15:38:24Z."""
+    stempel = git_tekst(canon, "show", "-s", "--format=%ct", sha)
+    return datetime.fromtimestamp(int(stempel), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def bouw_log(canon: Path, oud: str, nieuw: str) -> str:
@@ -124,7 +133,8 @@ def main() -> int:
     if git(canon, "merge-base", "--is-ancestor", nieuw, "origin/main", check=False).returncode != 0:
         raise Fout(f"commit {nieuw} ({args.commit}) ligt niet op origin/main in {canon}; er is niets gewijzigd")
 
-    if nieuw == huidig:
+    if nieuw == huidig and json.loads(raw.decode("utf-8")).get("committed_at") == commit_tijd(canon, nieuw) \
+            and json.loads(raw.decode("utf-8")).get("commit_short") == nieuw[:SHORT_LEN]:
         print(f"{LOCK_NAME} wijst al naar {nieuw}; niets te doen.")
         return 0
 
@@ -143,7 +153,8 @@ def main() -> int:
             f"Canon-commits ({huidig[:7]}..{nieuw[:7]}):\n{log}")
 
     eol = b"\r\n" if b"\r\n" in raw else b"\n"
-    tekst = json.dumps({"repository": repo, "commit": nieuw}, indent=2) + "\n"
+    tekst = json.dumps({"repository": repo, "commit": nieuw, "commit_short": nieuw[:SHORT_LEN],
+                        "committed_at": commit_tijd(canon, nieuw)}, indent=2) + "\n"
     nieuw_bytes = tekst.replace("\n", eol.decode()).encode("utf-8")
 
     print(f"Canon-checkout: {canon}")
@@ -164,10 +175,20 @@ def main() -> int:
             raise
         print(f"{LOCK_NAME} bijgewerkt en gecommit (alleen dat bestand; niet gepusht).")
 
-    print("\nVervolgstappen (niet door dit script uitgevoerd):\n"
-          "  1. Genereer alle Agents opnieuw.\n"
-          "  2. Controleer met --check (controle 3a).\n"
-          "  3. Commit de gegenereerde uitvoer apart (AG-015, AG-016).")
+    print("\nVervolgstappen (niet door dit script uitgevoerd; vanuit de root van entoli-agents):\n"
+          "  1. Genereer alle Agents opnieuw, per Kennisspecificatie:\n"
+          "       python scripts/generate_definition_documents.py <code>\n"
+          "     De generator leest alleen gecommitte invoer; de lock is hierboven al gecommit (AG-016).\n"
+          "  2. Controleer de uitvoer zonder te schrijven (reproductie uit de vastgelegde commits en\n"
+          "     controle 3a, canoncommit -> Agent Definition):\n"
+          "       python scripts/generate_definition_documents.py <code> --check --reachable-from HEAD\n"
+          "     Afsluitcode 0 = in orde, 1 = afwijking, 2 = alleen waarschuwingen, 3 = uitvoer loopt achter.\n"
+          "     Gebruik --reachable-from origin/main (de standaard) zodra de commits gepusht zijn.\n"
+          "  3. Commit de gegenereerde uitvoer apart (AG-015, AG-016). Stap 2 en 3 in één keer, en alleen bij\n"
+          "     afsluitcode 0 (AG-023):\n"
+          "       python scripts/commit_definition_documents.py <code> --reachable-from HEAD\n"
+          "     Met --generate draait het script ook het genereren (stap 1) vooraf, in dezelfde aanroep.\n"
+          "     Dit script pusht niet.")
     return 0
 
 

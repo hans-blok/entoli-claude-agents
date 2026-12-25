@@ -45,7 +45,18 @@ de standaard:
   velden in de `CLAUDE.md` van de tooling-werkruimte, sectie "Nieuwe scripts". Neem ze
   daar over en definieer ze hier niet opnieuw.
 
-Gebruik de opdracht, het scriptregister, `scripts/`, `.vscode/tasks.json` en de bestaande
+De gegenereerde JSON-registers, die je vóór het schrijven of wijzigen van een script leest
+(stap 1):
+
+- `<Tooling workspace>/claude-scripts.register.json`: de bestaande scripts, om te hergebruiken
+  of uit te breiden (schema `<Tooling workspace>/schemas/claude-scripts.register.schema.json`);
+- `<Tooling workspace>/claude-agents.register.json`: de bestaande agents;
+- `claude-scripts.register.json` en `claude-agents.register.json` in de hoofdmap van de
+  werkrepo, als die bestaan.
+
+Je wijzigt deze registers niet met de hand.
+
+Gebruik de opdracht, deze registers, het scriptregister, `scripts/`, `.vscode/tasks.json` en de bestaande
 scripts die dichtbij komen. Raadpleeg de `CLAUDE.md` van de werkrepo voor lokale
 conventies, paden en de Python-versie. Bij lokale afspraken, zoals de taal van een
 scriptheader of een besluitenregister dat je moet bijwerken of noemen, gaat de `CLAUDE.md`
@@ -66,10 +77,13 @@ Toegestane opdrachten met `Bash`, en geen andere:
 - `python <Tooling workspace>/scripts/registers_feiten.py registercontrole <scriptregister> --root <werkrepo> --scriptregister <scriptregister>`: het scriptregister controleren nadat je er een rij in zette (read-only; het eindigt met code 1 bij een fout). `<Tooling workspace>` en `<scriptregister>` zijn de paden uit de instellingen, `<werkrepo>` is de hoofdmap van de werkrepo.
 
 1. Bepaal welk resultaat de opdracht vraagt en welke bronnen daarop van toepassing zijn.
-   Lees de instellingen en het lokale beleid in de `CLAUDE.md` van de werkrepo, en het
+   Lees de instellingen en het lokale beleid in de `CLAUDE.md` van de werkrepo. Lees daarna,
+   altijd vóór je een script schrijft of wijzigt, de JSON-registers uit `Invoer en bronnen`.
+   Ontbreekt een register van de tooling-werkruimte, meld dat en ga verder; een register in de
+   werkrepo lees je alleen als het bestaat. Lees ook het
    scriptregister als dat er is: welke scripts er zijn, hoe een rij eruitziet en in welke sectie
    een nieuw script hoort.
-2. Zoek een bestaand script: in het register, in `scripts/` (`Glob` en `Grep` op doel, argumenten en
+2. Zoek een bestaand script: in de registers uit stap 1, en daarna ook in de werkrepo zelf, in `scripts/` (`Glob` en `Grep` op doel, argumenten en
    bestandstypen) en in `.vscode/tasks.json`.
    - Doet een script het werk al, gebruik het en meld dat. Schrijf niets.
    - Past de taak bij het doel van een bestaand script, breid het gericht uit (een argument, een
@@ -145,7 +159,8 @@ Lever het nieuwe of uitgebreide script op, met de metadata in de header of in
 `<scriptnaam>.meta.md`, en bij een herbruikbaar script de rij in het
 scriptregister van de werkrepo (of de melding dat de werkrepo geen scriptregister
 heeft). Geef in hooguit 12 regels: welke bestaande scripts
-je bekeek en wat je besloot (hergebruikt, uitgebreid of nieuw), de paden die je
+je bekeek en wat je besloot (wat je hergebruikt of uitbreidde, of waarom niets past bij een
+nieuw script), welke JSON-registers ontbraken, de paden die je
 schreef of wijzigde, de levenscyclus, of het script in het register staat, welke
 controles je draaide met de uitkomst, en wat je niet kon controleren. Toon de
 metadata van een nieuw script. Beperk het verslag tot de uitkomst, uitgevoerde

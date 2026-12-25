@@ -25,11 +25,14 @@ Gebruik de agent die bij de taak hoort:
 - scripts schrijven of wijzigen, ook tijdelijke hulpscripts: `script-schrijver`;
 - Python-code beoordelen, overlap tussen scripts zoeken of een gerichte refactor doen: `python-kwaliteitsbeheerder`;
 - het scriptregister (`docs/registers/scripts.register.html`) of het agentregister (`docs/registers/agents.register.html`) bijwerken: `register-beheerder`;
-- een agentdefinitie maken of wijzigen: `agent-smid`.
+- een Claude-agentdefinitie maken of wijzigen: `agent-smid`;
+- een GitHub Copilot custom agent of promptbestand maken: `copilot-smid`.
 
 Lees de definitie in `.claude/agents/` voordat je op een agent vertrouwt.
 
 ## Nieuwe scripts
+
+Lees vóór je een script schrijft of wijzigt eerst `claude-scripts.register.json` en `claude-agents.register.json` in de hoofdmap. Beide worden bij elke commit gegenereerd; wijzig ze niet met de hand.
 
 **Bindend voor alle scripts:** volg bij het schrijven of wijzigen van een script de instructies van [`script-schrijver`](.claude/agents/script-schrijver.md), ook voor tijdelijke hulpscripts, eenmalige controles en migraties.
 
@@ -44,6 +47,8 @@ De agents in `.claude/agents/` staan via `~/.claude/agents/` ook in andere repos
 - Script register: `docs/registers/scripts.register.html`
 - Agent register: `docs/registers/agents.register.html`
 - Agent template: `templates/claude-agent.template.md`
+- GitHub agent template: `templates/github-agent.template.md`
+- GitHub prompt template: `templates/github-prompt.template.md`
 - Tooling workspace: `.` (deze repository)
 - Script metadata fields: zie "Nieuwe scripts".
 

@@ -1,1 +1,5 @@
 scripts/hooks/* text eol=lf
+claude-agents.register.json text eol=lf
+schemas/claude-agents.register.schema.json text eol=lf
+claude-scripts.register.json text eol=lf
+schemas/claude-scripts.register.schema.json text eol=lf

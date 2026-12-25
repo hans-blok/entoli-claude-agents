@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claude-scripts-register",
+  "description": "Register van de scripts onder scripts/ van een repository, gegenereerd uit hun metadataheaders. Lees het voordat je een script schrijft, om een bestaand script te hergebruiken of uit te breiden.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersie", "scripts"],
+  "properties": {
+    "$schema": {
+      "title": "Schemaverwijzing",
+      "description": "Relatief pad naar dit schema; alleen in de tooling-werkruimte, in andere repositories ontbreekt het.",
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersie": {
+      "title": "Schemaversie",
+      "description": "Versie van de opbouw van het register.",
+      "const": "1.0.0"
+    },
+    "scripts": {
+      "title": "Scripts",
+      "description": "De scripts onder scripts/, ook hooks en PowerShell, gesorteerd op pad.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/script" }
+    }
+  },
+  "$defs": {
+    "veld": {
+      "title": "Headerveld",
+      "description": "De tekst van het veld uit de metadataheader, met witruimte teruggebracht tot enkele spaties; null als het veld ontbreekt of leeg is.",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "script": {
+      "title": "Script",
+      "description": "Eén script.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pad", "titel", "doel", "soort", "aanroep", "invoer", "uitvoer", "afhankelijkheden", "wijzigt", "levenscyclus", "opruimen_na", "aanroeppunten"],
+      "properties": {
+        "pad": {
+          "title": "Pad",
+          "description": "Pad van het script, relatief aan de hoofdmap, met /.",
+          "type": "string",
+          "pattern": "^scripts/[^\\\\]+$"
+        },
+        "titel": {
+          "title": "Titel",
+          "description": "De titelregel van de header; zonder titelregel de eerste regel van de docstring of het openingscommentaar; null als er geen is.",
+          "type": ["string", "null"],
+          "minLength": 1
+        },
+        "doel": { "title": "Doel", "description": "Wat het script doet.", "$ref": "#/$defs/veld" },
+        "soort": { "title": "Soort", "description": "CLI, module of task.", "$ref": "#/$defs/veld" },
+        "aanroep": { "title": "Aanroep", "description": "Hoe het script wordt aangeroepen.", "$ref": "#/$defs/veld" },
+        "invoer": { "title": "Invoer", "description": "Wat het script leest.", "$ref": "#/$defs/veld" },
+        "uitvoer": { "title": "Uitvoer", "description": "Wat het script oplevert, met de afsluitcodes.", "$ref": "#/$defs/veld" },
+        "afhankelijkheden": { "title": "Afhankelijkheden", "description": "Benodigde programma's, pakketten en scripts.", "$ref": "#/$defs/veld" },
+        "wijzigt": { "title": "Wijzigt", "description": "Bestanden of gegevens die het script kan wijzigen.", "$ref": "#/$defs/veld" },
+        "levenscyclus": { "title": "Levenscyclus", "description": "herbruikbaar, eenmalig-lokaal of tijdelijk.", "$ref": "#/$defs/veld" },
+        "opruimen_na": { "title": "Opruimen na", "description": "Alleen bij tijdelijke scripts: wanneer het weg kan.", "$ref": "#/$defs/veld" },
+        "aanroeppunten": { "title": "Aanroeppunten", "description": "Bekende aanroepers volgens de header.", "$ref": "#/$defs/veld" }
+      }
+    }
+  }
+}

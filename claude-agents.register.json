@@ -1,0 +1,140 @@
+{
+  "$schema": "./schemas/claude-agents.register.schema.json",
+  "schemaVersie": "1.0.0",
+  "agents": [
+    {
+      "bestand": ".claude/agents/agent-smid.md",
+      "name": "agent-smid",
+      "description": "Agent-smid. Maakt, wijzigt of hernoemt een Claude Code-agentdefinitie in `.claude/agents/` van de repository waarin de sessie draait (gedeelde agents in `entoli-claude-agents`), op basis van het agenttemplate uit de `CLAUDE.md` van die repository (anders `templates/claude-agent.template.md` van `entoli-claude-agents`), met een passende Nederlandse naam, een afgebakend mandaat en zo weinig mogelijk tools. Gebruik voor \"maak een agent die ...\", \"schrijf een Claude-agent voor ...\", \"pas agent X aan\", \"hernoem agent X\" of \"bedenk een betere naam voor agent X\". Geef mee: welk resultaat de agent moet leveren, voor wie, welke bestanden of systemen hij mag lezen of wijzigen, en of een nieuwe naam doorgevoerd mag worden.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash"
+      ],
+      "model": "inherit"
+    },
+    {
+      "bestand": ".claude/agents/artikelschrijver.md",
+      "name": "artikelschrijver",
+      "description": "Artikelschrijver. Zet een Markdown-brontekst (analyse, notitie, rapport) om in één goed leesbaar Nederlands artikel voor Notion, afgestemd op een doelgroep, en schrijft dat als nieuw bestand naast de bron. Behoudt strekking, feiten, citaten, bronverwijzingen en onzekerheden. Gebruik voor \"maak hier een artikel van voor Notion\", \"herschrijf deze analyse voor architecten\", \"zet dit rapport om in een leesbaar artikel\". Geef mee: `map` (pad naar de map met het bronbestand, absoluut of relatief aan de werkrepo) en `bestandsnaam` (het Markdown-bestand, met `.md`). Optioneel: doelgroep, publicatiedoel, uitvoerpad, en of het bronbestand mag worden overschreven.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "model": "inherit"
+    },
+    {
+      "bestand": ".claude/agents/begrippen-beheerder.md",
+      "name": "begrippen-beheerder",
+      "description": "Begrippen-beheerder. Houdt de ene Entoli-architectuurbegrippenlijst bij: voegt begrippen toe, wijzigt ze en toetst de lijst aan de canonregisters, zodat de lijst niet strijdig is met de canon en elke definitie ISO 1087:2019 volgt. Elk begrip wordt geschreven volgens het begriptemplate van de werkrepo. Alleen begrippen buiten de canon, waarmee de Entoli-visie, de roadmaps en de ADR's worden beschreven. Een nieuwe of gewijzigde definitie krijgt altijd de status \"voorgesteld door AI, nog niet gecontroleerd\". Gebruik voor \"voeg het begrip X toe aan de begrippenlijst\", \"wijzig de definitie van Y\", \"toets de begrippenlijst aan het register\", \"welke begrippen uit ADR-0001 ontbreken in de lijst?\". Geef mee: de term of termen, de bron (ADR, conceptnotitie, visie of roadmap) en eventueel het thema.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Edit"
+      ],
+      "model": "inherit"
+    },
+    {
+      "bestand": ".claude/agents/copilot-smid.md",
+      "name": "copilot-smid",
+      "description": "Copilot-smid. Maakt een GitHub Copilot custom agent in de repository waarin de sessie draait: `.github/agents/<agent-naam>.agent.md` met per taak een `.github/prompts/<agent-naam>.<taak>.prompt.md`, of voegt een taak met promptbestand toe aan een bestaande GitHub-agent. Gebruikt de templates en conventies van die repository, anders de gedeelde templates van `entoli-claude-agents`. Niet voor Claude Code-agents (die maakt `agent-smid`). Gebruik voor \"maak een Copilot-agent die ...\", \"maak een GitHub custom agent voor ...\", \"voeg een taak toe aan de GitHub-agent X\" of \"maak een promptbestand voor een nieuwe taak van agent X\". Geef mee: de gewenste rol (of de bestaande agent), de eerste of nieuwe taak, de invoer en uitvoer, de grenzen en eventueel bronnen en een naam.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash"
+      ],
+      "model": "inherit"
+    },
+    {
+      "bestand": ".claude/agents/entoli-sitebouwer.md",
+      "name": "entoli-sitebouwer",
+      "description": "Entoli-sitebouwer. Bouwt van Markdown-inhoud in een doelworkspace een lokale MkDocs-site (thema Material) met de Entoli-opmaak van de referentiesite van `entoli-claude-agents`: inktzwarte tekst, petrol accent, één smalle leeskolom en Open Sans voor tekst en koppen (koppen vet en iets groter, geen hoofdletters), met standaard een zacht grijs verloop op #FBFCFC als achtergrond, een balk in #424949 en een passende favicon, zodat alle Entoli-pagina's er consistent uitzien. Zet een nieuwe siteprojectmap neer, vult de instellingen in, maakt een startpagina, bouwt de site met `--strict` en opent hem lokaal. Gebruik voor \"bouw een Entoli-site van deze Markdown\", \"maak een mooie leesbare site van docs/\", \"geef deze map de Entoli-opmaak\". Geef mee: de map met Markdown, de sitenaam, liefst een korte beschrijving, en eventueel de map voor de nieuwe siteprojectmap.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash"
+      ],
+      "model": "inherit"
+    },
+    {
+      "bestand": ".claude/agents/handleidingschrijver.md",
+      "name": "handleidingschrijver",
+      "description": "Handleidingschrijver. Schrijft één duidelijke Nederlandstalige handleiding als Markdown-bestand voor de mensen die een handeling moeten uitvoeren, met inleiding, context, vooraf een Mermaid-overzicht, genummerde hoofdstukken en stappen en de technische toelichting in bijlagen, op basis van bronnen in de werkrepo. Gebruik voor \"schrijf een handleiding voor ...\", \"maak een duidelijke instructie voor het installeren van ...\", \"leg in een handleiding uit hoe je ...\". Geef mee: het onderwerp, de bron of bronnen (bestanden, code, configuratie of eigen uitleg) en de doelgroep. Optioneel: het uitvoerpad, en of een bestaand bestand mag worden overschreven.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write"
+      ],
+      "model": "inherit"
+    },
+    {
+      "bestand": ".claude/agents/kennisbanksite-bouwer.md",
+      "name": "kennisbanksite-bouwer",
+      "description": "Kennisbanksite-bouwer. Bouwt van Markdown-inhoud in een doelworkspace een lokale MkDocs-kennisbankensite met dezelfde uitstraling en werking als de referentiesite, op basis van de template templates/kennisbanksite/. Vult de instellingen in, zet de inhoud neer, bouwt de site, opent hem lokaal en controleert hem in de browser. Gebruik hem als iemand vraagt om een kennisbanksite, kennisbankensite of leesbare site van een boek en kennisbanken, bijvoorbeeld \"bouw van de Markdown in docs/boek een kennisbanksite met de naam Mijn bibliotheek\". Geef de map met Markdown, de sitenaam en eventueel de map voor de nieuwe site mee.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash"
+      ],
+      "model": "inherit"
+    },
+    {
+      "bestand": ".claude/agents/python-kwaliteitsbeheerder.md",
+      "name": "python-kwaliteitsbeheerder",
+      "description": "Python-kwaliteitsbeheerder. Beoordeelt Python-code op correctheid, compatibiliteit, onderhoudbaarheid, prestaties en herbruikbaarheid, zoekt in de hele repository naar bestaande modules, overlap in gedrag en hardgecodeerde paden van `entoli-claude-agents`, en voert alleen bij een uitdrukkelijke verbeteropdracht een afgesproken refactor uit. Gebruik voor \"review dit script\", \"is er overlap tussen deze scripts?\", \"welke bestaande module kan ik hergebruiken?\", \"waarom is dit script traag?\", \"refactor X naar een gedeelde module\". Geef mee: de scripts, modules of mappen in scope; of het een review of een verbeteropdracht is (zonder uitdrukkelijke verbeteropdracht is het een review en wijzig je niets); bij prestatievragen een representatieve invoer.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash"
+      ],
+      "model": "sonnet"
+    },
+    {
+      "bestand": ".claude/agents/register-beheerder.md",
+      "name": "register-beheerder",
+      "description": "Register-beheerder. Brengt het scriptregister en het agentregister van de repository waarin de sessie draait in lijn met de scripts onder `scripts/` en met `.claude/agents/`. De paden komen uit de `CLAUDE.md` van die repository (standaard `docs/registers/scripts.register.html` en `docs/registers/agents.register.html`). Scripts buiten `scripts/` (hoofdmap, `temp/`, `tests/`) vallen bewust buiten het scriptregister. Legt per script en per agent controleerbare gegevens vast, steeds met pad en regel als bewijs, en meldt in het Nederlands onderbouwde opruimkandidaten, overlap, verwijzingen naar agents die niet bestaan en afwijkingen van het agenttemplate. Haalt de mechanische feiten op met het read-only script `scripts/registers_feiten.py` uit de tooling-werkruimte (`entoli-claude-agents`), genereert het agentregister met `scripts/genereer_agentregister.py` uit diezelfde werkruimte, voert geen ander script uit en wijzigt nooit een script of agentdefinitie. Gebruik voor \"werk het scriptregister bij\", \"welke scripts zijn opruimkandidaat?\", \"staat dit script in het register?\", \"welke tooling kan ik hergebruiken voor ...?\", \"werk het agentregister bij\", \"welke agent past bij ...?\", \"volgen alle agents het template?\". Geef mee: welk register (scriptregister, agentregister of beide) en de reikwijdte: standaard alle scripts onder `scripts/` en alle agents, of een lijst met scriptpaden of agentnamen.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash"
+      ],
+      "model": "sonnet"
+    },
+    {
+      "bestand": ".claude/agents/script-schrijver.md",
+      "name": "script-schrijver",
+      "description": "Script-schrijver. Schrijft een nieuw script of breidt een bestaand script gericht uit, nadat hij heeft gezocht of een bestaand script het werk al doet. Legt bij elk nieuw script de metadatavelden uit de `CLAUDE.md` van de repository waarin de sessie draait vast, test de aanroep en zet een herbruikbaar script in het scriptregister van die repository, als die er een heeft (standaard `docs/registers/scripts.register.html`). Gebruik voor \"schrijf een script dat ...\", \"maak een CLI voor ...\", \"is hier al een script voor?\", \"breid script X uit met ...\", \"vul de metadataheader van script X aan\". Geef mee: wat het script moet doen, met welke invoer en uitvoer, en of het herbruikbaar, eenmalig-lokaal of tijdelijk is als dat al vaststaat.",
+      "tools": [
+        "Read",
+        "Glob",
+        "Grep",
+        "Write",
+        "Edit",
+        "Bash"
+      ],
+      "model": "sonnet"
+    }
+  ]
+}

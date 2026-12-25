@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Claude-agents-register",
+  "description": "Register van de Claude Code-agents in .claude/agents/, gegenereerd uit de frontmatter van de definities.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersie", "agents"],
+  "properties": {
+    "$schema": {
+      "title": "Schemaverwijzing",
+      "description": "Relatief pad naar dit schema.",
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersie": {
+      "title": "Schemaversie",
+      "description": "Versie van de opbouw van het register.",
+      "const": "1.0.0"
+    },
+    "agents": {
+      "title": "Agents",
+      "description": "De agents, gesorteerd op naam.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/agent" }
+    }
+  },
+  "$defs": {
+    "agent": {
+      "title": "Agent",
+      "description": "Eén agentdefinitie.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "bestand", "description", "tools", "model"],
+      "properties": {
+        "name": {
+          "title": "Naam",
+          "description": "De naam uit de frontmatter.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "bestand": {
+          "title": "Bestand",
+          "description": "Pad van de definitie, relatief aan de hoofdmap, met /.",
+          "type": "string",
+          "pattern": "^\\.claude/agents/[^/\\\\]+\\.md$"
+        },
+        "description": {
+          "title": "Omschrijving",
+          "description": "De description uit de frontmatter, met witruimte teruggebracht tot enkele spaties.",
+          "type": "string",
+          "minLength": 1
+        },
+        "tools": {
+          "title": "Tools",
+          "description": "De tools uit de frontmatter, in de volgorde van de definitie.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "model": {
+          "title": "Model",
+          "description": "Het model uit de frontmatter.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

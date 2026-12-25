@@ -1,0 +1,48 @@
+#!/bin/sh
+# pre-commit — neemt de actuele registers van Claude-agents en scripts mee in elke commit.
+#
+# Doel: Genereert voor een commit claude-agents.register.json uit .claude/agents/*.md en claude-scripts.register.json uit de scripts onder scripts/, zet beide in de index en breekt de commit af als genereren, valideren of git add faalt. Waarschuwt bij niet-gestagede of untracked wijzigingen in .claude/agents/ of scripts/, want de registers komen uit de werkboom.
+# Herkomst: script-schrijver, 2026-12-25; opdracht om het claude-agents-register bij een commit bij te werken. Uitgebreid 2026-12-25 met het claude-scripts-register.
+# Soort: task
+# Aanroep: sh scripts/hooks/pre-commit (door Git bij git commit, na eenmalig: git config core.hooksPath scripts/hooks)
+# Invoer: de werkboom (niet alleen de index), via scripts/genereer_claude_agents_register.py en scripts/genereer_claude_scripts_register.py; git status van .claude/agents/ en scripts/.
+# Uitvoer: meldingen op stderr. Afsluitcode 0 als de commit door mag, 1 als een generator of git add faalt.
+# Afhankelijkheden: sh (Git Bash op Windows), git, python 3.11+ met PyYAML en jsonschema, scripts/genereer_claude_agents_register.py, scripts/genereer_claude_scripts_register.py
+# Wijzigt: claude-agents.register.json en claude-scripts.register.json (alleen als de inhoud verandert) en de Git-index voor die bestanden
+# Levenscyclus: herbruikbaar
+# Aanroeppunten: Git pre-commit, na het instellen van core.hooksPath
+
+agents_register="claude-agents.register.json"
+scripts_register="claude-scripts.register.json"
+cd "$(dirname "$0")/../.." || exit 1
+exec 1>&2
+
+# tweede statuskolom niet leeg: niet gestaged of untracked
+open=$(git status --porcelain --untracked-files=all -- .claude/agents scripts | grep '^.[^ ]')
+if [ -n "$open" ]; then
+    echo "pre-commit: let op: .claude/agents/ of scripts/ heeft wijzigingen die niet in deze commit zitten; de registers volgen de werkboom:"
+    echo "$open"
+fi
+
+for generator in genereer_claude_agents_register.py genereer_claude_scripts_register.py; do
+    if ! python "scripts/$generator"; then
+        echo "pre-commit: COMMIT AFGEBROKEN: scripts/$generator is mislukt (zie de melding hierboven)."
+        exit 1
+    fi
+done
+
+if ! git add -- "$agents_register" "$scripts_register"; then
+    echo "pre-commit: COMMIT AFGEBROKEN: git add $agents_register $scripts_register is mislukt."
+    exit 1
+fi
+
+# bij git commit <pad> werkt de hook op een tijdelijke index; de gewone index houdt de oude registers
+case "${GIT_INDEX_FILE:-}" in
+    *next-index-*)
+        for register in "$agents_register" "$scripts_register"; do
+            if ! git diff --cached --quiet -- "$register"; then
+                echo "pre-commit: let op: gedeeltelijke commit; draai na de commit: git add $register"
+            fi
+        done
+        ;;
+esac

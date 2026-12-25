@@ -26,6 +26,9 @@ Zo gebruik je een agent: zet het bestand uit `.claude/agents/` in dezelfde map v
 [`begrippen-beheerder`](agents/begrippen-beheerder.md)
 :   Houdt de Entoli-architectuurbegrippenlijst bij, zonder strijd met de canon en met definities volgens ISO 1087.
 
+[`copilot-smid`](agents/copilot-smid.md)
+:   Maakt een GitHub Copilot custom agent met promptbestanden, of voegt een taak toe aan een bestaande.
+
 [`entoli-sitebouwer`](agents/entoli-sitebouwer.md)
 :   Bouwt van Markdown een lokale MkDocs-site met de Entoli-opmaak en controleert dat die bouwt.
 

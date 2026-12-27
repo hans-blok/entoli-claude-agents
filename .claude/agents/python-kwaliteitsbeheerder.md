@@ -45,7 +45,7 @@ de standaard:
 - `Tooling workspace:` de map met `scripts/registers_feiten.py` en de gedeelde
   agentdefinities; standaard de werkrepo zelf als die `scripts/registers_feiten.py`
   bevat, anders `../entoli-claude-agents`.
-- `Script metadata fields:` de metadatavelden; standaard de velden in de `CLAUDE.md`
+- `Script metadata fields:` de metadatavelden; standaard de velden in de `constitution.md`
   van de tooling-werkruimte, sectie "Nieuwe scripts". Neem die velden niet over in dit bestand.
 
 Gebruik de opdracht (scope en modus), de code in scope en haar buren, het

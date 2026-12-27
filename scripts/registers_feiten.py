@@ -6,7 +6,7 @@ Doel: Leest de werkboom en de twee registers en rapporteert deterministisch: scr
 Herkomst: script-schrijver, 2026-12-12; opdracht om de mechanische delen van register-beheerder deterministisch te maken. Uitgebreid 2026-12-12: de scriptinventaris is beperkt tot scripts/ (besluit van de gebruiker). Uitgebreid 2026-12-13: --template (ander of geen agenttemplate) en --agents-dir (extra agentmappen als bekende namen voor de verwijzingscontrole), zodat de agents ook in een andere repository bruikbaar zijn.
 Soort: CLI
 Aanroep: python scripts/registers_feiten.py {scripts,gebruikers,afwijkingen,agents,registercontrole,alles} [--root MAP] [--scriptregister PAD] [--agentregister PAD] [--template PAD|none] [--agents-dir MAP ...] [--pad SCRIPTPAD ...] [--agent NAAM ...] [--json] [--output RAPPORT.json]; --template wijst het agenttemplate aan (standaard templates/claude-agent.template.md; none slaat de templatecontrole over); --agents-dir (herhaalbaar) noemt extra mappen met agentdefinities, bijvoorbeeld de agentmap van de tooling-werkruimte, waarvan de namen gelden als bekend; registercontrole krijgt als argument de registerpaden (python scripts/registers_feiten.py registercontrole docs/registers/scripts.register.html)
-Invoer: de werkboom onder --root (standaard de bovenliggende map van scripts/): de te inventariseren scripts onder scripts/ (.py .ps1 .bat .cmd .sh en hooks onder scripts/hooks/); voor het zoeken naar gebruikers ook scripts in de hoofdmap, tests/ en temp/; .claude/agents/*.md, het template (standaard templates/claude-agent.template.md, of het pad van --template), de *.md-bestanden in de mappen van --agents-dir (alleen de namen, voor de verwijzingscontrole), CLAUDE.md, README.md, docs/, mkdocs.yml, .gitignore, .vscode/ en .github/workflows/; de registers (standaard docs/registers/scripts.register.html en docs/registers/agents.register.html); de uitvoer van git log en git status.
+Invoer: de werkboom onder --root (standaard de bovenliggende map van scripts/): de te inventariseren scripts onder scripts/ (.py .ps1 .bat .cmd .sh en hooks onder scripts/hooks/); voor het zoeken naar gebruikers ook scripts in de hoofdmap, tests/ en temp/; .claude/agents/*.md, het template (standaard templates/claude-agent.template.md, of het pad van --template), de *.md-bestanden in de mappen van --agents-dir (alleen de namen, voor de verwijzingscontrole), CLAUDE.md, constitution.md, README.md, docs/, mkdocs.yml, .gitignore, .vscode/ en .github/workflows/; de registers (standaard docs/registers/scripts.register.html en docs/registers/agents.register.html); de uitvoer van git log en git status.
 Uitvoer: leesbare tekst op stdout, vast gesorteerd en zonder tijdstempels (twee runs op dezelfde werkboom geven dezelfde bytes); met --json JSON op stdout; met --output ook JSON in dat bestand. Zonder --template en --agents-dir is de uitvoer ongewijzigd; met --agents-dir staan de extra mappen en namen in de agentsectie, niet in de inventaris. Scripts buiten scripts/ staan niet in de inventaris; een registerrij ervoor wordt gemeld als "in register maar buiten het bereik (scripts/)". Afsluitcode 0 zonder afwijking, 1 bij minstens een afwijking in afwijkingen (ook die categorie), agents of registercontrole (scripts en gebruikers geven altijd 0), 2 bij een gebruiksfout.
 Afhankelijkheden: Python 3.11+, PyYAML; git (alleen aangeroepen voor log en status; zonder git of commit volgt onbekend (niet gecommit))
 Wijzigt: niets, behalve het bestand dat --output noemt
@@ -440,7 +440,7 @@ def search_files(tree: Tree) -> list[tuple[str, str]]:
             files[r] = "config"
     for r in tree.agents():
         files[r] = "agent"
-    for r in ("CLAUDE.md", "README.md"):
+    for r in ("CLAUDE.md", "constitution.md", "README.md"):
         if tree.exists(r):
             files[r] = "doc"
     for r in tree.walk("docs"):
@@ -865,7 +865,7 @@ def mentions(tree: Tree, path: str, name: str) -> list[int]:
 
 
 def agent_refs(tree: Tree, known: set[str]) -> list[dict[str, Any]]:
-    files = ["CLAUDE.md", "README.md"] + [r for r in tree.walk("docs") if Path(r).suffix.lower() in TEXT_EXT
+    files = ["CLAUDE.md", "constitution.md", "README.md"] + [r for r in tree.walk("docs") if Path(r).suffix.lower() in TEXT_EXT
                                            and not r.startswith("docs/assets/")] + tree.agents()
     part_names: set[str] = set()
     for r in tree.walk("."):

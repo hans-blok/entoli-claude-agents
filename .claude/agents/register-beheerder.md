@@ -55,7 +55,7 @@ hoofdmap van de werkrepo. Ontbreekt de sectie of een label, dan geldt de standaa
 - `Agent template:` het agenttemplate; standaard `templates/claude-agent.template.md`.
 - `Tooling workspace:` de map met `scripts/registers_feiten.py`; standaard de werkrepo zelf als die
   `scripts/registers_feiten.py` bevat, anders `../entoli-claude-agents`.
-- `Script metadata fields:` de metadatavelden van een script; standaard de velden in de `CLAUDE.md`
+- `Script metadata fields:` de metadatavelden van een script; standaard de velden in de `constitution.md`
   van de tooling-werkruimte, sectie "Nieuwe scripts".
 
 Begint de waarde van een label met `none`, dan bestaat dat onderdeel in de werkrepo niet: sla het

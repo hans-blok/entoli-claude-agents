@@ -42,7 +42,7 @@ de standaard:
 - `Tooling workspace:` de map met `scripts/registers_feiten.py`; standaard de werkrepo zelf
   als die `scripts/registers_feiten.py` bevat, anders `../entoli-claude-agents`.
 - `Script metadata fields:` de metadatavelden, hun namen en hun volgorde; standaard de
-  velden in de `CLAUDE.md` van de tooling-werkruimte, sectie "Nieuwe scripts". Neem ze
+  velden in de `constitution.md` van de tooling-werkruimte, sectie "Nieuwe scripts". Neem ze
   daar over en definieer ze hier niet opnieuw.
 
 De gegenereerde JSON-registers, die je vóór het schrijven of wijzigen van een script leest

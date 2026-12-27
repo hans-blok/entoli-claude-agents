@@ -6,8 +6,8 @@ Deze workspace bevat Claude Code-agents voor het Entoli-ecosysteem, met de instr
 
 | Map of bestand | Inhoud |
 |---|---|
-| [`CONSTITUTION.md`](CONSTITUTION.md) | Werkruimteconstitutie: de uitgangspunten voor het maken, beheren en publiceren van agents en scripts in deze werkruimte. |
-| [`CLAUDE.md`](CLAUDE.md) | Werkinstructies en workspace-beleid voor Claude Code. |
+| [`constitution.md`](constitution.md) | Werkruimteconstitutie: de uitgangspunten voor het maken, beheren en publiceren van agents en scripts in deze werkruimte. |
+| [`CLAUDE.md`](CLAUDE.md) | Instructies voor Claude Code; in elke repository gelijk. |
 | [`.claude/agents/`](.claude/agents/) | Agentdefinities: `agent-smid`, `copilot-smid`, `script-schrijver`, `register-beheerder`, `python-kwaliteitsbeheerder`, `artikelschrijver`, `begrippen-beheerder`, `entoli-sitebouwer` en `handleidingschrijver`. |
 | [`claude-agents.register.json`](claude-agents.register.json) | Register van de Claude-agents in JSON, met het schema [`schemas/claude-agents.register.schema.json`](schemas/claude-agents.register.schema.json). Gegenereerd door `scripts/genereer_claude_agents_register.py`, bij elke commit door de Git-hook `scripts/hooks/pre-commit`; niet met de hand wijzigen. |
 | [`claude-scripts.register.json`](claude-scripts.register.json) | Register van de scripts onder `scripts/` in JSON, met het schema [`schemas/claude-scripts.register.schema.json`](schemas/claude-scripts.register.schema.json). Lees het voordat je een script schrijft. Gegenereerd uit de metadataheaders door `scripts/genereer_claude_scripts_register.py` (met `--root` ook voor een andere repository), bij elke commit door de Git-hook `scripts/hooks/pre-commit`; niet met de hand wijzigen. |
@@ -26,11 +26,11 @@ Koppel de agentmap aan je gebruikersmap. Dan zijn de agents in al je repositorie
 New-Item -ItemType Junction -Path "$HOME\.claude\agents" -Target "C:\git\entoli-claude-agents\.claude\agents"
 ```
 
-De agents lezen het pad van het scriptregister, het agentregister en het agenttemplate, en de verplichte metadatavelden uit de `CLAUDE.md` van de repository waarin ze werken. Zie de sectie "Instellingen voor de gedeelde agents" in [`CLAUDE.md`](CLAUDE.md).
+De agents lezen het pad van het scriptregister, het agentregister en het agenttemplate, en de verplichte metadatavelden uit de instructies van de repository waarin ze werken. Zie de sectie "Instellingen voor de gedeelde agents" in [`constitution.md`](constitution.md).
 
 ## Gezaghebbende bronnen
 
-Voor deze werkruimte geldt de [werkruimteconstitutie](CONSTITUTION.md). De Entoli Constitutie geldt hier niet; zij en de Canons staan in de repository `entoli-canon`, en wijzigingen daaraan gebeuren daar.
+Voor deze werkruimte geldt de [werkruimteconstitutie](constitution.md). De Entoli Constitutie geldt hier niet; zij en de Canons staan in de repository `entoli-canon`, en wijzigingen daaraan gebeuren daar.
 
 
 ## Publicatie op GitHub Pages

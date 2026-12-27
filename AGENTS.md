@@ -1,10 +1,10 @@
 # Codex — Entoli Agents
 
-Dit bestand is het werkruimtebeleid van `entoli-Codex-agents`. Het vult de [werkruimteconstitutie](CONSTITUTION.md) aan met praktische afspraken voor Codex.
+Dit bestand is het werkruimtebeleid van `entoli-Codex-agents`. Het vult de [werkruimteconstitutie](constitution.md) aan met praktische afspraken voor Codex.
 
 ## Begin van elke taak
 
-1. Lees vóór elke taak in deze repository [de werkruimteconstitutie](CONSTITUTION.md).
+1. Lees vóór elke taak in deze repository [de werkruimteconstitutie](constitution.md).
 2. De opdracht van de gebruiker is het mandaat. Is de reikwijdte of de juiste bron onduidelijk, benoem dan precies wat onduidelijk is.
 
 ## Bij elke prompt
